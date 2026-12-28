@@ -6,6 +6,13 @@ export const getAssetUrl = (path) => {
   return `${import.meta.env.BASE_URL}${cleanPath}`;
 };
 
+// The picture that stands for a project on cards: an explicit `cover`,
+// or its first image. The hero viewport prefers the first image.
+export const getCoverUrl = (project) =>
+  getAssetUrl(project.cover || project.images?.[0]);
+export const getHeroUrl = (project) =>
+  getAssetUrl(project.images?.[0] || project.cover);
+
 const YOUTUBE_RE = /youtube(-nocookie)?\.com|youtu\.be/;
 
 export const getYouTubeId = (url) => {

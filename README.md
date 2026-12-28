@@ -31,7 +31,7 @@ siteportifolio/
 │   ├── components/
 │   │   ├── common/      # Icons and the engine-family marker
 │   │   ├── contact/     # Footer with e-mail, Discord, socials
-│   │   ├── hero/        # Name as the "selected actor" + screenshot reel
+│   │   ├── hero/        # Name as the "selected actor" + game viewport
 │   │   ├── navigation/  # Navbar, scroll-spy and language switch
 │   │   ├── profile/     # About section
 │   │   ├── projects/    # Cards, filtered grid and project page (modal)
@@ -49,6 +49,7 @@ siteportifolio/
 
 Add an entry to `src/data/projects.js`. Every text field takes `{ pt, en, fr }`;
 empty optional fields (`facts`, `myWork`, `links`) are simply not rendered.
+The first image is the one shown in the hero; set `cover` to use another one on the cards.
 For a local video clip, put a still frame next to it with the same name
 (`videos/clip.mp4` → `videos/clip.webp`), for example:
 

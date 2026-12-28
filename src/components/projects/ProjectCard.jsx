@@ -1,7 +1,7 @@
 import { Play } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import { FACT_FIELDS } from "../../data/projects";
-import { getAssetUrl } from "../../utils/media";
+import { getCoverUrl } from "../../utils/media";
 import { EngineMark } from "../common/EngineMark";
 
 const TechList = ({ tech, max }) => {
@@ -31,7 +31,7 @@ export const ProjectCard = ({ project, variant = "compact" }) => {
     ({ key }) => project.facts?.[key]?.[lang],
   ).filter(Boolean);
   const hasVideo = project.videos?.length > 0;
-  const cover = project.images?.[0];
+  const cover = getCoverUrl(project);
   const isFeature = variant === "feature";
 
   const handleClick = (e) => {
@@ -56,7 +56,7 @@ export const ProjectCard = ({ project, variant = "compact" }) => {
           }`}
         >
           <img
-            src={getAssetUrl(cover)}
+            src={cover}
             alt=""
             width="1280"
             height="720"

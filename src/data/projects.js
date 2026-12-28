@@ -10,6 +10,100 @@ export const FACT_FIELDS = [
 // techniques, not slogans.
 export const projects = [
   {
+    id: "psychastenia",
+    featured: true,
+    title: "Psychastenia",
+    type: {
+      en: "Psychological stealth horror",
+      pt: "Horror psicológico com stealth",
+      fr: "Horreur psychologique et infiltration",
+    },
+    tech: ["Unity", "C#", "AI perception", "State machines", "JSON saves"],
+    role: {
+      en: "Gameplay & AI programmer",
+      pt: "Programador de gameplay e IA",
+      fr: "Programmeur gameplay et IA",
+    },
+    // The hero shows the first image; the card uses this one, so they differ.
+    cover: "images/psychasteniac_03.webp",
+    images: [
+      "images/psychasteniac_06.webp",
+      "images/psychasteniac_03.webp",
+      "images/psychasteniac_04.webp",
+      "images/psychasteniac_01.webp",
+      "images/psychasteniac_02.webp",
+      "images/psychasteniac_05.webp",
+    ],
+    videos: ["https://www.youtube-nocookie.com/embed/aqRrje7DAw8"],
+    concept: {
+      en: "A horror game where you survive by staying in the dark and keeping quiet. The creature hunting you listens for every step.",
+      pt: "Um jogo de horror em que você sobrevive ficando no escuro e em silêncio. A criatura que te caça escuta cada passo.",
+      fr: "Un jeu d'horreur où l'on survit en restant dans le noir et en silence. La créature qui vous traque écoute chaque pas.",
+    },
+    howItWasMade: {
+      en: "The creature hears and sees. Each footstep or noisy object emits a sound with a radius, and the creature reacts to anything inside that radius. For sight, it casts spheres in six directions, so walls and corners block it the way you'd expect. Its behaviour runs on a hierarchical state machine. Saves are written to a temporary file first and only replace the real one once the write has finished.",
+      pt: "A criatura ouve e enxerga. Cada passo ou objeto barulhento emite um som com um raio, e a criatura reage a tudo que cair dentro desse raio. Para a visão, ela lança esferas (SphereCasts) em seis direções, então paredes e quinas bloqueiam como você espera. O comportamento roda numa máquina de estados hierárquica. O save é gravado primeiro num arquivo temporário e só substitui o verdadeiro quando a gravação termina.",
+      fr: "La créature entend et voit. Chaque pas ou objet bruyant émet un son avec un rayon, et la créature réagit à tout ce qui entre dans ce rayon. Pour la vue, elle lance des sphères (SphereCasts) dans six directions, donc murs et coins la bloquent comme on s'y attend. Son comportement tourne sur une machine à états hiérarchique. La sauvegarde est d'abord écrite dans un fichier temporaire et ne remplace la vraie qu'une fois l'écriture terminée.",
+    },
+    techWins: {
+      en: [
+        "Sight built from SphereCasts in six directions",
+        "Hearing: footsteps and noise emitters each have a radius the creature reacts to",
+        "Blinking: closing your eyes makes the creature lose track of you, with a camera occlusion shader",
+        "Saves that survive the game being closed mid-write",
+      ],
+      pt: [
+        "Visão feita com SphereCasts em seis direções",
+        "Audição: passos e emissores de ruído têm um raio ao qual a criatura reage",
+        "Piscar: fechar os olhos faz a criatura perder você de vista, com um shader de oclusão na câmera",
+        "Saves que sobrevivem ao jogo ser fechado no meio da gravação",
+      ],
+      fr: [
+        "Vue construite avec des SphereCasts dans six directions",
+        "Ouïe : pas et sources de bruit ont un rayon auquel la créature réagit",
+        "Cligner des yeux fait perdre votre trace à la créature, avec un shader d'occlusion sur la caméra",
+        "Des sauvegardes qui résistent à une fermeture du jeu en pleine écriture",
+      ],
+    },
+    strengths: {
+      en: "The hunt comes from what the creature sees and hears, not from a script, so it never plays out the same way twice.",
+      pt: "A caçada vem do que a criatura vê e ouve, não de um roteiro, então nunca acontece do mesmo jeito duas vezes.",
+      fr: "La traque vient de ce que la créature voit et entend, pas d'un script : elle ne se déroule jamais deux fois de la même façon.",
+    },
+    weaknesses: {
+      en: "The six-direction casts are fine on a PC but expensive. On weaker hardware I'd limit them by distance.",
+      pt: "As esferas em seis direções rodam bem no PC, mas custam caro. Em hardware mais fraco eu limitaria por distância.",
+      fr: "Les lancers dans six directions passent bien sur PC mais coûtent cher. Sur une machine plus faible, je les limiterais à une distance.",
+    },
+    facts: {
+      team: {
+        pt: "Equipe de 8 (único programador)",
+        en: "Team of 8 (sole programmer)",
+        fr: "Équipe de 8 (seul programmeur)",
+      },
+      duration: { pt: "3 semanas", en: "3 weeks", fr: "3 semaines" },
+      context: {
+        pt: "Projeto de fim de ciclo na HEAJ",
+        en: "Final-year project at HEAJ",
+        fr: "Travail de fin de cycle à la HEAJ",
+      },
+    },
+    myWork: {
+      pt: [
+        "Todo o código do jogo, como único programador ao lado de 5 artistas e 2 designers",
+      ],
+      en: [
+        "All of the game's code, as the sole programmer alongside 5 artists and 2 designers",
+      ],
+      fr: [
+        "Tout le code du jeu, en tant que seul programmeur aux côtés de 5 artistes et 2 designers",
+      ],
+    },
+    links: {
+      demo: "https://decloedt-sarah.itch.io/psychastenia",
+    },
+  },
+  {
     id: "fps-lan",
     featured: true,
     title: "LAN Multiplayer FPS/TPS Game",
@@ -87,68 +181,63 @@ export const projects = [
     links: { demo: "#" },
   },
   {
-    id: "psychastenia",
-    featured: true,
-    title: "Psychastenia",
+    id: "gravebloom",
+    featured: false,
+    title: "Gravebloom",
     type: {
-      en: "Psychological stealth horror",
-      pt: "Horror psicológico com stealth",
-      fr: "Horreur psychologique et infiltration",
+      en: "Circular tower defense",
+      pt: "Tower defense circular",
+      fr: "Tower defense circulaire",
     },
-    tech: ["Unity", "C#", "AI perception", "State machines", "JSON saves"],
+    tech: ["Unreal Engine 5", "C++", "Radial grid", "Data assets"],
     role: {
-      en: "Gameplay & AI programmer",
-      pt: "Programador de gameplay e IA",
-      fr: "Programmeur gameplay et IA",
+      en: "Gameplay programmer",
+      pt: "Programador de gameplay",
+      fr: "Programmeur gameplay",
     },
-    images: [
-      "images/psychasteniac_01.webp",
-      "images/psychasteniac_02.webp",
-      "images/psychasteniac_03.webp",
-      "images/psychasteniac_04.webp",
-      "images/psychasteniac_05.webp",
-      "images/psychasteniac_06.webp",
-    ],
-    videos: ["https://www.youtube-nocookie.com/embed/aqRrje7DAw8"],
+    // Official logo and key art from the itch.io page.
+    // TODO: add gameplay screenshots, and put the best one first (it becomes the cover).
+    images: ["images/gravebloom_01.webp"],
+    videos: [],
     concept: {
-      en: "A horror game where you survive by staying in the dark and keeping quiet. The creature hunting you listens for every step.",
-      pt: "Um jogo de horror em que você sobrevive ficando no escuro e em silêncio. A criatura que te caça escuta cada passo.",
-      fr: "Un jeu d'horreur où l'on survit en restant dans le noir et en silence. La créature qui vous traque écoute chaque pas.",
+      en: "A take on Plants vs. Zombies played on a circular grid. You plant around the Last Tree and hold off waves of zombies coming from every side.",
+      pt: "Uma releitura de Plants vs. Zombies numa grade circular. Você planta em volta da Última Árvore e segura ondas de zumbis que vêm de todos os lados.",
+      fr: "Une relecture de Plants vs. Zombies sur une grille circulaire. On plante autour du Dernier Arbre pour repousser des vagues de zombies venues de tous les côtés.",
     },
     howItWasMade: {
-      en: "The creature hears and sees. Each footstep or noisy object emits a sound with a radius, and the creature reacts to anything inside that radius. For sight, it casts spheres in six directions, so walls and corners block it the way you'd expect. Its behaviour runs on a hierarchical state machine. Saves are written to a temporary file first and only replace the real one once the write has finished.",
-      pt: "A criatura ouve e enxerga. Cada passo ou objeto barulhento emite um som com um raio, e a criatura reage a tudo que cair dentro desse raio. Para a visão, ela lança esferas (SphereCasts) em seis direções, então paredes e quinas bloqueiam como você espera. O comportamento roda numa máquina de estados hierárquica. O save é gravado primeiro num arquivo temporário e só substitui o verdadeiro quando a gravação termina.",
-      fr: "La créature entend et voit. Chaque pas ou objet bruyant émet un son avec un rayon, et la créature réagit à tout ce qui entre dans ce rayon. Pour la vue, elle lance des sphères (SphereCasts) dans six directions, donc murs et coins la bloquent comme on s'y attend. Son comportement tourne sur une machine à états hiérarchique. La sauvegarde est d'abord écrite dans un fichier temporaire et ne remplace la vraie qu'une fois l'écriture terminée.",
+      en: "The garden is a set of rings around the tree, cut into lanes. Zombies rise from the tombstones and walk down their lane to the centre. The player can turn a ring, and the plants on it move along to another lane. Zombie stats live in data assets, so balancing doesn't need a code change.",
+      pt: "O jardim é formado por anéis em volta da árvore, cortados em fileiras. Os zumbis saem das lápides e descem pela fileira até o centro. O jogador pode girar um anel, e as plantas vão junto para outra fileira. Os valores dos zumbis ficam em data assets, então balancear não exige mexer no código.",
+      fr: "Le jardin est fait d'anneaux autour de l'arbre, découpés en lignes. Les zombies sortent des tombes et descendent leur ligne jusqu'au centre. Le joueur peut faire tourner un anneau, et les plantes passent avec lui sur une autre ligne. Les valeurs des zombies sont dans des data assets : l'équilibrage ne demande aucun changement de code.",
     },
     techWins: {
       en: [
-        "Sight built from SphereCasts in six directions",
-        "Hearing: footsteps and noise emitters each have a radius the creature reacts to",
-        "Blinking: closing your eyes makes the creature lose track of you, with a camera occlusion shader",
-        "Saves that survive the game being closed mid-write",
+        "Circular grid with rings that turn and carry their plants along",
+        "Plants placed between two lanes aim at the closest zombie in their own sector",
+        "The tree's last defence: when a zombie reaches it, an energy wave clears that lane, once",
+        "Playable tutorial in ten steps",
       ],
       pt: [
-        "Visão feita com SphereCasts em seis direções",
-        "Audição: passos e emissores de ruído têm um raio ao qual a criatura reage",
-        "Piscar: fechar os olhos faz a criatura perder você de vista, com um shader de oclusão na câmera",
-        "Saves que sobrevivem ao jogo ser fechado no meio da gravação",
+        "Grade circular com anéis que giram e levam as plantas junto",
+        "Plantas entre duas fileiras miram no zumbi mais próximo do próprio setor",
+        "A última defesa da árvore: quando um zumbi chega nela, uma onda de energia limpa aquela fileira, uma única vez",
+        "Tutorial jogável em dez passos",
       ],
       fr: [
-        "Vue construite avec des SphereCasts dans six directions",
-        "Ouïe : pas et sources de bruit ont un rayon auquel la créature réagit",
-        "Cligner des yeux fait perdre votre trace à la créature, avec un shader d'occlusion sur la caméra",
-        "Des sauvegardes qui résistent à une fermeture du jeu en pleine écriture",
+        "Grille circulaire avec des anneaux qui tournent en emportant leurs plantes",
+        "Les plantes placées entre deux lignes visent le zombie le plus proche dans leur secteur",
+        "La dernière défense de l'arbre : quand un zombie l'atteint, une vague d'énergie nettoie cette ligne, une seule fois",
+        "Tutoriel jouable en dix étapes",
       ],
     },
     strengths: {
-      en: "The hunt comes from what the creature sees and hears, not from a script, so it never plays out the same way twice.",
-      pt: "A caçada vem do que a criatura vê e ouve, não de um roteiro, então nunca acontece do mesmo jeito duas vezes.",
-      fr: "La traque vient de ce que la créature voit et entend, pas d'un script : elle ne se déroule jamais deux fois de la même façon.",
+      en: "The circle changes how you plan: there is no safe side, and turning one ring can save a lane.",
+      pt: "O círculo muda o jeito de planejar: não existe lado seguro, e girar um anel pode salvar uma fileira.",
+      fr: "Le cercle change la façon de planifier : aucun côté n'est sûr, et tourner un anneau peut sauver une ligne.",
     },
     weaknesses: {
-      en: "The six-direction casts are fine on a PC but expensive. On weaker hardware I'd limit them by distance.",
-      pt: "As esferas em seis direções rodam bem no PC, mas custam caro. Em hardware mais fraco eu limitaria por distância.",
-      fr: "Les lancers dans six directions passent bien sur PC mais coûtent cher. Sur une machine plus faible, je les limiterais à une distance.",
+      en: "The effect that shows where you can plant sometimes breaks mid-game, which gets in the way of placing plants.",
+      pt: "O efeito que mostra onde dá para plantar às vezes falha no meio da partida e atrapalha na hora de posicionar.",
+      fr: "L'effet qui montre où planter se casse parfois en pleine partie et gêne le placement.",
     },
     facts: {
       team: {
@@ -156,26 +245,26 @@ export const projects = [
         en: "Team of 8 (sole programmer)",
         fr: "Équipe de 8 (seul programmeur)",
       },
-      duration: { pt: "3 semanas", en: "3 weeks", fr: "3 semaines" },
+      duration: { pt: "2 semanas", en: "2 weeks", fr: "2 semaines" },
       context: {
-        pt: "Projeto de fim de ciclo na HEAJ",
-        en: "Final-year project at HEAJ",
-        fr: "Travail de fin de cycle à la HEAJ",
+        pt: "Sprint 4 na HEAJ",
+        en: "Sprint 4 at HEAJ",
+        fr: "Sprint 4 à la HEAJ",
       },
     },
     myWork: {
       pt: [
-        "Todo o código do jogo, como único programador ao lado de 5 artistas e 2 designers",
+        "Toda a programação do jogo, como único programador ao lado de 4 artistas, 1 tech artist e 2 designers",
       ],
       en: [
-        "All of the game's code, as the sole programmer alongside 5 artists and 2 designers",
+        "All of the game's programming, as the sole programmer alongside 4 artists, 1 tech artist and 2 designers",
       ],
       fr: [
-        "Tout le code du jeu, en tant que seul programmeur aux côtés de 5 artistes et 2 designers",
+        "Toute la programmation du jeu, en tant que seul programmeur aux côtés de 4 artistes, 1 tech artist et 2 designers",
       ],
     },
     links: {
-      demo: "https://decloedt-sarah.itch.io/psychastenia",
+      demo: "https://loboodst.itch.io/gravebloom",
     },
   },
   {
@@ -268,9 +357,9 @@ export const projects = [
       fr: "Programmeur gameplay et physique",
     },
     images: [
-      "images/garage_war_01.webp",
-      "images/garage_war_02.webp",
       "images/garage_war_03.webp",
+      "images/garage_war_02.webp",
+      "images/garage_war_01.webp",
     ],
     videos: [],
     concept: {
@@ -428,7 +517,9 @@ export const projects = [
       pt: "Programador de mecânicas (C++)",
       fr: "Programmeur de mécaniques (C++)",
     },
-    images: ["images/unrealmecanins.webp"],
+    // No screenshots yet: the cover is a still from the possession video.
+    cover: "videos/possession_system.webp",
+    images: [],
     videos: [
       "videos/bullet_drop.mp4",
       "videos/possession_system.mp4",

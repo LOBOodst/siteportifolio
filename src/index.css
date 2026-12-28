@@ -97,19 +97,6 @@ body {
   scrollbar-color: var(--color-line) transparent;
 }
 
-/* Aligns a full-bleed horizontal strip with the max-w-6xl content column */
-.bleed-pad {
-  --bleed: max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem));
-  padding-inline: var(--bleed);
-  /* Snap points respect the same inset, so the first item stays aligned */
-  scroll-padding-inline: var(--bleed);
-}
-@media (min-width: 640px) {
-  .bleed-pad {
-    --bleed: max(2rem, calc((100vw - 72rem) / 2 + 2rem));
-  }
-}
-
 /*
   Debug draw (cheat code easter egg): outlines every element like an engine's
   debug view. Colours follow the gizmo code: blue = layout blocks,

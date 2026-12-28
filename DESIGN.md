@@ -50,8 +50,14 @@ Sentence case everywhere. No all-caps labels, no monospace labels.
 ## Layout
 
 - Content column `max-w-6xl`, left-aligned. Reading text capped around 60–68 characters.
-- Order: Hero (name + screenshot reel) → Projects → Stack → About → Contact.
+- Order: Hero (name + game viewport) → Projects → Stack → About → Contact.
 - Projects: featured projects get a wide image-left row; the rest a 3-column grid.
+- Hero viewport (`GameViewport.jsx`): one large frame of the selected game beside the intro,
+  every game as a thumbnail below. Thumbnails swap the frame, the frame opens the project.
+  It never advances on its own.
+- Hero frame = the project's first image. Cards use `cover` when there is one, so the same
+  picture doesn't show twice in a row. Lead with a frame of the game, not a logo.
+- Stack: each area lists the projects where it shows up, as links with a thumbnail.
 - Screenshots: 3px radius (viewport-like); buttons and panels 6px.
 - Hover/selection on a screenshot = 3px `select` outline, like a selected actor in the editor.
 - The one bold element: the name in the hero is shown as the **selected actor** (`SelectedName.jsx`):
@@ -67,7 +73,7 @@ Sentence case everywhere. No all-caps labels, no monospace labels.
 
 ## Motion
 
-One orchestrated moment: the hero (name, then the reel sliding in). Elsewhere motion only
+One orchestrated moment: the hero (name, then the viewport coming in). Elsewhere motion only
 answers an action (filter change, opening a project). `prefers-reduced-motion` is honoured
 globally and through `MotionConfig reducedMotion="user"`.
 

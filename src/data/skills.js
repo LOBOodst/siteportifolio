@@ -1,5 +1,6 @@
 // Engineering domains shown in the "Stack" section.
 // Each text field is translated: { pt, en, fr }.
+// `projects` lists ids from projects.js; they show up as links with a thumbnail.
 export const engineeringDomains = [
   {
     id: "engine",
@@ -60,7 +61,7 @@ export const engineeringDomains = [
         },
       },
     ],
-    appliedIn: "LAN FPS / TPS, Tactical RPG, Unreal Mechanics Playground",
+    projects: ["fps-lan", "gravebloom", "tactical-rpg", "unreal-playground"],
   },
   {
     id: "gameplay",
@@ -121,7 +122,12 @@ export const engineeringDomains = [
         },
       },
     ],
-    appliedIn: "Psychastenia, Garage War, Space Shooter, Elevator Talks",
+    projects: [
+      "psychastenia",
+      "garage-war",
+      "space-shooter-pro",
+      "elevator-talks",
+    ],
   },
   {
     id: "tooling",
@@ -170,6 +176,6 @@ export const engineeringDomains = [
         },
       },
     ],
-    appliedIn: "LAN FPS / TPS",
+    projects: ["fps-lan"],
   },
 ];
