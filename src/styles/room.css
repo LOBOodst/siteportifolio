@@ -1,0 +1,223 @@
+/* The living room: painted canvases, and a real button over every object. */
+
+.room-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.room-stage > div {
+  position: absolute;
+  inset: 0;
+}
+.room-stage canvas {
+  max-width: none;
+  pointer-events: none;
+}
+
+.toy {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  cursor: pointer;
+  border-radius: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.toy:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px rgb(11 7 8 / 0.7);
+}
+
+/* Things you can drag: sideways is ours, up and down still scrolls the page. */
+.toy-ball,
+.toy-window {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.toy-ball:active,
+.toy-window:active {
+  cursor: grabbing;
+}
+.toy-ball {
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* Paper scraps with words on them */
+.toy-tag,
+.toy-title,
+.toy-note {
+  position: absolute;
+  color: #1a0f12;
+  background: #e8dcbd;
+  border-radius: 2px 9px 3px 7px / 7px 3px 9px 2px;
+  box-shadow: 0 3px 7px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+  transition: background-color 0.5s;
+}
+
+/* The two that are always there come up with the light. */
+.toy-title,
+.toy-note {
+  animation: read-by-light 0.4s 0.35s backwards;
+}
+@keyframes read-by-light {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Name of a toy: only while it is pointed at */
+.toy-tag {
+  left: 50%;
+  top: 8px;
+  z-index: 2;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 8px) rotate(-5deg) scale(0.85);
+  transition:
+    opacity 0.12s,
+    transform 0.4s cubic-bezier(0.3, 2.1, 0.5, 1),
+    background-color 0.5s;
+}
+/* Small things keep their label beside them, not over them. */
+:is(.toy-ball, .toy-tank, .toy-horn) .toy-tag {
+  top: auto;
+  bottom: calc(100% + 2px);
+}
+:is(.toy-box, .toy-lantern) .toy-tag {
+  top: calc(100% + 6px);
+}
+.toy:is(:hover, :focus-visible) .toy-tag {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(-1.5deg);
+}
+/* Beside the knobs, clear of the name of the game. */
+.toy.toy-dial .toy-tag {
+  left: 62%;
+  top: calc(100% - 14px);
+  transform-origin: 0 50%;
+  transform: translate(-6px, 6px) rotate(-5deg) scale(0.85);
+}
+.toy.toy-dial:is(:hover, :focus-visible) .toy-tag {
+  transform: rotate(-1.5deg);
+}
+/* Too close to a side of the screen to be centred. */
+.toy[data-side] .toy-tag {
+  left: auto;
+  right: var(--tag-inset);
+  transform-origin: 100% 0;
+  transform: translate(0, 8px) rotate(-4deg) scale(0.85);
+}
+.toy[data-side="left"] .toy-tag {
+  left: var(--tag-inset);
+  right: auto;
+  transform-origin: 0 0;
+}
+.toy[data-side]:is(:hover, :focus-visible) .toy-tag {
+  transform: rotate(-1.5deg);
+}
+.toy:hover {
+  z-index: 2;
+}
+/* In the hand, it needs no name. */
+.toy:is(.toy-ball, .toy-window):active .toy-tag {
+  opacity: 0;
+}
+
+/* Which game is on: pasted under the screen, always readable */
+.toy-title {
+  left: 45%;
+  bottom: 0.4rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.14rem 0.6rem 0.16rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  transform: translateX(-50%) rotate(-1deg);
+  transition:
+    transform 0.35s cubic-bezier(0.3, 2.1, 0.5, 1),
+    background-color 0.5s;
+}
+.toy-tv:is(:hover, :focus-visible) .toy-title {
+  background: #fff6de;
+  text-decoration: underline;
+  text-decoration-color: var(--color-brand);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+  transform: translate(-50%, -3px) rotate(0.6deg) scale(1.05);
+}
+
+/* The envelope says what it is for */
+.toy-note {
+  left: 50%;
+  bottom: calc(100% + 1px);
+  padding: 0.1rem 0.55rem 0.14rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: #cdbf9d;
+  transform: translateX(-50%) rotate(2.5deg);
+  transition:
+    transform 0.35s cubic-bezier(0.3, 2.1, 0.5, 1),
+    background-color 0.5s;
+}
+.toy-letter:is(:hover, :focus-visible) .toy-note {
+  background: #fff6de;
+  transform: translate(-50%, -2px) rotate(-1deg) scale(1.05);
+}
+
+/* Candle out: paper is still paper, only less of it is lit. */
+[data-lamp="off"] :is(.toy-title, .toy-note, .toy-tag) {
+  background: #93866c;
+}
+[data-lamp="off"] .toy:is(:hover, :focus-visible) > span {
+  background: #d6c8a4;
+}
+
+@media (hover: none) {
+  .toy:hover:not(:focus-visible) .toy-tag {
+    opacity: 0;
+  }
+}
+
+/* Where the television is small, a long name takes two lines and hangs lower
+   to leave the picture free. */
+@media (max-width: 1199px) {
+  .toy-title {
+    bottom: -0.3rem;
+    max-width: 84%;
+    line-height: 1.05;
+  }
+}
+
+/* Phones: the words come first, then a whole room to put a thumb in. */
+@media (max-width: 899px) {
+  .hero .hero-inner {
+    padding-bottom: clamp(27rem, 114vw, 46rem);
+  }
+  .toy-title,
+  .toy-note {
+    font-size: 0.875rem;
+  }
+  /* The envelope hangs near the edge here, so its words grow to the left. */
+  .toy-note {
+    left: auto;
+    right: -4px;
+    transform: rotate(2deg);
+  }
+  .toy-letter:is(:hover, :focus-visible) .toy-note {
+    transform: translateY(-2px) rotate(-1deg) scale(1.05);
+  }
+}

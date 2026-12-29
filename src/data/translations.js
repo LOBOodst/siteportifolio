@@ -1,6 +1,11 @@
+import { achievements } from "./strings/achievements";
+import { hero } from "./strings/hero";
+import { play } from "./strings/play";
+import { projects } from "./strings/projects";
+import { world } from "./strings/world";
+
 export const profileConfig = {
   name: "Hosch Alef",
-  discord: "https://discord.com/users/700078759325958226",
   discordTag: "lobo_spartans",
   github: "https://github.com/LOBOodst",
   linkedin: "https://www.linkedin.com/in/alefhosch/",
@@ -9,7 +14,7 @@ export const profileConfig = {
   profileImg: "images/photo_portifolio.png",
 };
 
-export const translations = {
+const base = {
   pt: {
     gamesHeading: "Jogos que me formaram",
     games: [
@@ -40,13 +45,11 @@ export const translations = {
     stackIntro:
       "As áreas em que mais trabalho, e os projetos onde cada uma aparece.",
     aboutHeading: "Sobre mim",
-    reelLabel: "Screenshots dos projetos",
     skipToContent: "Pular para o conteúdo",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
     languageLabel: "Idioma",
     closeModal: "Fechar projeto",
-    mediaItem: "Mídia",
     videoThumb: "Vídeo",
     openGamePage: "Abrir página do jogo",
     githubRepo: "Código no GitHub",
@@ -85,7 +88,6 @@ export const translations = {
     filterCpp: "C++ / Unreal",
     filterCsharp: "C# / Unity",
     videoBadge: "Vídeo",
-    appliedIn: "Aplicado em:",
   },
   en: {
     gamesHeading: "Games that shaped me",
@@ -117,13 +119,11 @@ export const translations = {
     stackIntro:
       "The areas I work in most, and the projects where each one shows up.",
     aboutHeading: "About me",
-    reelLabel: "Project screenshots",
     skipToContent: "Skip to content",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     languageLabel: "Language",
     closeModal: "Close project",
-    mediaItem: "Media",
     videoThumb: "Video",
     openGamePage: "Open game page",
     githubRepo: "Code on GitHub",
@@ -143,7 +143,7 @@ export const translations = {
     mainRole: "Role",
     viewProject: "View project",
     location: "Belgium / Remote",
-    downloadCV: "Résumé (PDF)",
+    downloadCV: "CV (PDF)",
     heroSummary:
       "I program gameplay in C++ with Unreal and C# with Unity. My job is to take a design idea and make it feel good to play.",
     aboutText:
@@ -162,7 +162,6 @@ export const translations = {
     filterCpp: "C++ / Unreal",
     filterCsharp: "C# / Unity",
     videoBadge: "Video",
-    appliedIn: "Applied in:",
   },
   fr: {
     gamesHeading: "Les jeux qui m'ont formé",
@@ -180,7 +179,7 @@ export const translations = {
         text: "La preuve qu'un jeu indépendant peut avoir un impact émotionnel et moral que peu de jeux atteignent. On sent le soin dans chaque détail.",
       },
     ],
-    cheatHint: "Astuce : ↑ ↑ ↓ ↓ ← → ← → B A",
+    cheatHint: "Astuce\u00a0: ↑ ↑ ↓ ↓ ← → ← → B A",
     debugOn: "Debug draw activé. Refaites le code pour le désactiver.",
     debugOff: "Debug draw désactivé.",
     aboutQuote: "Je veux faire des jeux qui marquent ceux qui y jouent.",
@@ -194,25 +193,23 @@ export const translations = {
     stackIntro:
       "Les domaines sur lesquels je travaille le plus, et les projets où chacun apparaît.",
     aboutHeading: "À propos de moi",
-    reelLabel: "Captures des projets",
     skipToContent: "Aller au contenu",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
     languageLabel: "Langue",
     closeModal: "Fermer le projet",
-    mediaItem: "Média",
     videoThumb: "Vidéo",
     openGamePage: "Ouvrir la page du jeu",
     githubRepo: "Code sur GitHub",
     footerRights: "Tous droits réservés.",
     copyDiscord: "Copier le pseudo Discord",
-    statusAvailable: "En stage chez Myth Jeux jusqu'à janv. 2027",
+    statusAvailable: "En stage chez Myth Jeux jusqu'en janv. 2027",
     exploreProjects: "Voir les projets",
     prevProject: "Projet précédent",
     nextProject: "Projet suivant",
     allProjects: "Tous les projets",
     contactBtn: "Contact",
-    contactHero: "Votre jeu a besoin d'un programmeur gameplay ?",
+    contactHero: "Votre jeu a besoin d'un programmeur gameplay\u00a0?",
     contactSub:
       "Je suis en stage chez Myth Jeux jusqu'en janvier 2027. L'e-mail est le moyen le plus rapide de me joindre.",
     backBtn: "Retour",
@@ -221,10 +218,8 @@ export const translations = {
     viewProject: "Voir le projet",
     location: "Belgique / Télétravail",
     downloadCV: "CV (PDF)",
-    heroSummary:
-      "Je programme le gameplay en C++ sous Unreal et en C# sous Unity. Mon travail : prendre une idée de design et la rendre agréable à jouer.",
     aboutText:
-      "J'aime prendre une idée de game design et la transformer en code qui fonctionne bien et qui est agréable à jouer, en C++ sous Unreal Engine 5 ou en C# sous Unity. Sur plusieurs projets, j'étais le seul programmeur de l'équipe : j'ai donc touché à l'IA, à la physique, au réseau, aux sauvegardes et à l'interface.\n\nEn dehors du code, je crée des univers au lore dense : histoires de fond, factions et bestiaires remplis de créatures avec leurs propres types. Je suis fasciné par la littérature fantastique. Je veux faire des jeux qui marquent ceux qui y jouent.",
+      "J'aime prendre une idée de game design et la transformer en code qui fonctionne bien et qui est agréable à jouer, en C++ sous Unreal Engine 5 ou en C# sous Unity. Sur plusieurs projets, j'étais le seul programmeur de l'équipe\u00a0: j'ai donc touché à l'IA, à la physique, au réseau, aux sauvegardes et à l'interface.\n\nEn dehors du code, je crée des univers au lore dense\u00a0: histoires de fond, factions et bestiaires remplis de créatures avec leurs propres types. Je suis fasciné par la littérature fantastique. Je veux faire des jeux qui marquent ceux qui y jouent.",
     copySuccess: "Copié.",
     howTitle: "Comment ça marche",
     strengthsTitle: "Ce qui a marché",
@@ -239,6 +234,15 @@ export const translations = {
     filterCpp: "C++ / Unreal",
     filterCsharp: "C# / Unity",
     videoBadge: "Vidéo",
-    appliedIn: "Appliqué dans :",
   },
 };
+
+// Each part of the page keeps its own words in ./strings.
+const parts = [hero, projects, world, play, achievements];
+
+export const translations = Object.fromEntries(
+  Object.entries(base).map(([lang, words]) => [
+    lang,
+    Object.assign({}, words, ...parts.map((part) => part[lang])),
+  ]),
+);

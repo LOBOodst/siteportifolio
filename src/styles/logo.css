@@ -1,0 +1,121 @@
+/* The mark. Its two colours never change. */
+.logo {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.logo-stroke {
+  fill: var(--color-brand);
+}
+.logo-card {
+  fill: var(--color-card);
+}
+
+/*
+  Painting it (<Logo paint />). The masks uncover each stroke along the way the
+  brush went: it hurries down the straights, slows into the corners, and leaves
+  with a flick. `--start` moves the whole performance.
+*/
+.logo-paint {
+  --start: 0s;
+}
+.logo-brush path {
+  fill: none;
+  stroke: #fff;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  animation: var(--time) linear
+    calc(var(--start) + var(--at) + var(--late) * 0.24s) both;
+}
+.logo-brush-1 {
+  --at: 0s;
+  --time: 0.33s;
+}
+.logo-brush-1 path {
+  animation-name: brush-crown;
+}
+.logo-brush-2 {
+  --at: 0.39s;
+  --time: 0.16s;
+}
+.logo-brush-2 path {
+  animation-name: brush-right;
+}
+.logo-brush-3 {
+  --at: 0.59s;
+  --time: 0.15s;
+}
+.logo-brush-3 path {
+  animation-name: brush-left;
+}
+@keyframes brush-crown {
+  0% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.3, 0.2, 0.4, 1);
+  }
+  22% {
+    stroke-dashoffset: 0.87;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.35, 1);
+  }
+  62% {
+    stroke-dashoffset: 0.45;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.7, 0.75);
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes brush-right {
+  0% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1);
+  }
+  52% {
+    stroke-dashoffset: 0.45;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.8);
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes brush-left {
+  0% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.3, 0.2, 0.5, 1);
+  }
+  30% {
+    stroke-dashoffset: 0.75;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.75, 0.6);
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The card falls in, goes a little too deep, and settles in the band. */
+.logo-paint .logo-card {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: card-drop 0.36s calc(var(--start) + 0.68s) both;
+}
+@keyframes card-drop {
+  0% {
+    opacity: 0;
+    transform: translate(46px, -150px) rotate(38deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  12% {
+    opacity: 1;
+  }
+  52% {
+    transform: translate(-1px, 11px) rotate(-5deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  76% {
+    transform: translate(0, -4px) rotate(2deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}

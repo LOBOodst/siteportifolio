@@ -1,13 +1,57 @@
-import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../context/ThemeContext";
+import { prepare, usePainted } from "../common/Decor";
+import { GithubIcon, LinkedinIcon } from "../common/Icons";
+import { Logo } from "../common/Logo";
+import { BEAM_DROP, BEAM_H, DRAPE, paintBeam, paintDrape } from "./drawings";
 
-const LANGS = ["pt", "en", "fr"];
+const LANGS = [
+  { id: "pt", name: "Português" },
+  { id: "en", name: "English" },
+  { id: "fr", name: "Français" },
+];
 
-export const Navbar = () => {
-  const { lang, setLang, t } = useTheme();
+const Beam = () => {
+  const ref = usePainted((canvas, box) => {
+    const w = Math.ceil(box.width);
+    paintBeam(prepare(canvas, w, BEAM_H + BEAM_DROP), w);
+  }, []);
+  return (
+    <div className="nav-beam" aria-hidden="true">
+      <canvas ref={ref} />
+    </div>
+  );
+};
+
+const DrapeCloth = () => {
+  const ref = usePainted((canvas) => {
+    // offset sizes: the drape may be mid-fall, and transforms don't count.
+    const w = canvas.parentElement.offsetWidth;
+    const h = canvas.parentElement.offsetHeight;
+    const { side, above, hem } = DRAPE;
+    const ctx = prepare(canvas, w + side * 2, h + above + hem);
+    canvas.style.left = `${-side}px`;
+    canvas.style.top = `${-above}px`;
+    ctx.translate(side, above);
+    paintDrape(ctx, w, h);
+  }, []);
+  return (
+    <div className="nav-drape-cloth" aria-hidden="true">
+      <canvas ref={ref} />
+    </div>
+  );
+};
+
+/** `whole` turns true once the storeys below the first room are on the page. */
+export const Navbar = ({ whole }) => {
+  const { lang, setLang, t, profileConfig } = useTheme();
+  const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [current, setCurrent] = useState(null);
+  const [away, setAway] = useState(false);
+  const navRef = useRef(null);
+  const menuButton = useRef(null);
 
   const navLinks = [
     { href: "#tour-projects", label: t.navProjects },
@@ -17,6 +61,7 @@ export const Navbar = () => {
   ];
 
   // Scroll-spy: mark the section that crosses the upper third of the viewport.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the sections arrive with `whole`
   useEffect(() => {
     const ids = [
       "home",
@@ -38,107 +83,157 @@ export const Navbar = () => {
     );
     for (const section of sections) observer.observe(section);
     return () => observer.disconnect();
+  }, [whole]);
+
+  // His name is already huge on the first screen. The beam takes it over when
+  // the big one has gone under it.
+  useEffect(() => {
+    const big = document.querySelector(".hero-name");
+    if (!big) return;
+    const observer = new IntersectionObserver(
+      ([e]) => setAway(!e.isIntersecting && e.boundingClientRect.top < 100),
+      { rootMargin: `-${BEAM_H + 8}px 0px 0px 0px` },
+    );
+    observer.observe(big);
+    return () => observer.disconnect();
   }, []);
 
-  // Escape closes the mobile menu.
+  // Escape or a press anywhere else closes the menu.
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
     };
+    const onPointerDown = (e) => {
+      if (!navRef.current?.contains(e.target)) setMenuOpen(false);
+    };
+    // Turning the phone can bring the wide bar back, where there is no menu.
+    const wide = window.matchMedia("(min-width: 768px)");
+    const onWide = () => setMenuOpen(false);
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    wide.addEventListener("change", onWide);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+      wide.removeEventListener("change", onWide);
+    };
   }, [menuOpen]);
 
-  const languageSwitch = (
-    <fieldset className="flex items-center gap-0.5 text-sm">
+  const languages = (long) => (
+    <fieldset className={`nav-langs ${long ? "nav-langs-long" : ""}`}>
       <legend className="sr-only">{t.languageLabel}</legend>
-      {LANGS.map((l) => (
+      {LANGS.map(({ id, name }) => (
         <button
-          key={l}
+          key={id}
           type="button"
-          lang={l}
-          onClick={() => setLang(l)}
-          aria-pressed={lang === l}
-          className={`min-w-9 px-2 py-1.5 rounded-md font-semibold uppercase transition-colors ${
-            lang === l
-              ? "bg-ink text-paper"
-              : "text-ink-2 hover:text-ink hover:bg-raised"
-          }`}
+          lang={id === "pt" ? "pt-BR" : id}
+          onClick={() => setLang(id)}
+          aria-pressed={lang === id}
+          aria-label={long ? undefined : `${name} (${id})`}
+          className="nav-lang"
         >
-          {l}
+          <span>{long ? name : id}</span>
         </button>
       ))}
     </fieldset>
   );
 
-  return (
-    <nav
-      aria-label="Main"
-      className="fixed top-0 inset-x-0 z-40 bg-paper/90 backdrop-blur-md border-b border-line"
-    >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+  const links = (onClick) =>
+    navLinks.map((link) => (
+      <li key={link.href}>
         <a
-          href="#home"
-          className="wide font-extrabold text-lg tracking-tight text-ink"
+          href={link.href}
+          onClick={onClick}
+          aria-current={current === link.href ? "location" : undefined}
+          className="nav-link"
         >
-          Hosch Alef
+          {link.label}
+        </a>
+      </li>
+    ));
+
+  return (
+    <nav ref={navRef} aria-label={t.navLabel} className="site-nav">
+      <Beam />
+      <div className="nav-row">
+        <a href="#home" className="nav-brand" data-away={away || undefined}>
+          <Logo className="nav-hat" />
+          <span>Hosch Alef</span>
         </a>
 
-        <ul className="hidden md:flex items-center gap-7 text-[0.95rem] font-medium text-ink-2">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                aria-current={current === link.href ? "location" : undefined}
-                className="hover:text-ink underline-offset-8 decoration-[3px] decoration-select hover:underline aria-[current]:text-ink aria-[current]:underline"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <ul className="nav-links">{links()}</ul>
 
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:block">{languageSwitch}</div>
+        <div className="nav-end">
+          {languages(false)}
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="md:hidden p-2 -mr-2 rounded-md text-ink hover:bg-raised"
+            className="nav-menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
           >
-            {menuOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
+            <i />
+            <i />
+            <i />
           </button>
         </div>
       </div>
 
-      {menuOpen && (
-        <div
-          id="mobile-menu"
-          className="md:hidden border-t border-line bg-paper px-5 pb-5"
-        >
-          <ul className="flex flex-col py-2">
-            {navLinks.map((link) => (
-              <li key={link.href}>
+      {/* A curtain let go from behind the beam. */}
+      <div className="nav-drape-box">
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              id="mobile-menu"
+              className="nav-drape"
+              initial={reduced ? { opacity: 0 } : { y: "-112%" }}
+              animate={reduced ? { opacity: 1 } : { y: 0 }}
+              exit={
+                reduced
+                  ? { opacity: 0 }
+                  : {
+                      y: "-112%",
+                      transition: { duration: 0.26, ease: [0.5, 0, 0.9, 0.5] },
+                    }
+              }
+              transition={
+                reduced
+                  ? { duration: 0.1 }
+                  : { type: "spring", stiffness: 230, damping: 19, mass: 0.9 }
+              }
+            >
+              <DrapeCloth />
+              <ul className="nav-drape-links">
+                {links(() => setMenuOpen(false))}
+              </ul>
+              {languages(true)}
+              <div className="nav-drape-out">
                 <a
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="block py-3 text-lg font-semibold text-ink border-b border-line"
+                  href={profileConfig.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  {link.label}
+                  <GithubIcon className="w-5 h-5" />
+                  GitHub
                 </a>
-              </li>
-            ))}
-          </ul>
-          <div className="pt-2 sm:hidden">{languageSwitch}</div>
-        </div>
-      )}
+                <a
+                  href={profileConfig.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <LinkedinIcon className="w-5 h-5" />
+                  LinkedIn
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </nav>
   );
 };

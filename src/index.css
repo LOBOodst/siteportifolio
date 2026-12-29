@@ -1,50 +1,50 @@
 @import "tailwindcss";
+@import "./styles/fonts.css";
+@import "./styles/logo.css";
+@import "./styles/buttons.css";
+@import "./styles/hero.css";
+@import "./styles/sections.css";
+@import "./styles/play.css";
+@import "./styles/projects.css";
+@import "./styles/project-page.css";
+@import "./styles/world.css";
 
 /*
-  Design tokens. See DESIGN.md for the reasoning.
-  "Blockout", dark: the look of a greyboxed level in a dark engine editor.
-  - Editor-grey surfaces, light text.
-  - Selection yellow (the editor's selected-actor highlight) marks the
-    primary action and what is selected. Text on it is always `on-select`.
-  - Transform-gizmo axis colours (X red, Y green, Z blue) code the engine
-    family of each project. Always paired with a text label.
-  Names describe roles: `paper` = page background, `ink` = main text.
+  The identity is his mark: a top hat painted in three red strokes with a white
+  card in the band. `brand` (#9c262a) and `card` (#f7f7f7) are its two colours
+  and never change; `accent` is the red that stays readable as small text.
+
+  Tokens describe roles: `paper` = page background, `ink` = main text,
+  `select` = what you can act on.
 */
 @theme {
-  --color-paper: #1b1d22;
-  --color-raised: #24272d;
-  --color-ink: #eceef1;
-  --color-ink-2: #bfc4cc;
-  --color-ink-3: #979da8;
-  --color-line: #363a43;
-  --color-select: #ffb21a;
-  --color-select-deep: #ffc54d;
-  --color-on-select: #16181d;
-  --color-axis-x: #f0505c;
-  --color-axis-y: #33b860;
-  --color-axis-z: #5b8ff9;
-  --color-stage: #111215;
-  --color-stage-line: #2a2d33;
-  --color-stage-text: #d3d6dc;
-  --color-stage-muted: #9aa0aa;
+  --color-brand: #9c262a;
+  --color-card: #f7f7f7;
+  --color-paper: #171113;
+  --color-ink: #f7f3ee;
+  --color-ink-2: #d5ccc5;
+  --color-ink-3: #aa9d97;
+  --color-line: #46343a;
+  --color-select: #9c262a;
+  --color-select-deep: #b53338;
+  --color-on-select: #f7f7f7;
+  --color-accent: #ee7a74;
+  --color-axis-x: #d9534a;
+  --color-axis-y: #6f9f62;
+  --color-axis-z: #6b93b0;
+  --color-stage: #110c0e;
+  --color-stage-text: #ece5de;
+  --color-stage-muted: #b3a69f;
+  --color-thread: #c2352f;
 
-  --font-sans:
-    "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI",
-    sans-serif;
-}
-
-/* Archivo's width axis: expanded for display type, normal for reading. */
-@utility wide {
-  font-stretch: 125%;
-}
-@utility semiwide {
-  font-stretch: 112%;
+  --font-sans: "Kreon Variable", "Kreon", Georgia, serif;
+  --font-display: "Amarante", "Kreon Variable", Georgia, serif;
 }
 
 html {
-  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  font-synthesis: none;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -57,6 +57,7 @@ html {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -71,6 +72,32 @@ body {
   overflow-x: hidden;
 }
 
+/* Stands in for the storeys until their code is here. Taller than they ever
+   are, so a reload can put the page back where it was. */
+.storeys-coming {
+  height: 24000px;
+}
+
+/* What is left of the page when scripts are off */
+.no-script {
+  position: absolute;
+  inset: 0 0 auto;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 3rem 1.5rem;
+}
+.no-script h1 {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+}
+.no-script > * + * {
+  margin-top: 1rem;
+}
+.no-script a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
 ::selection {
   background: var(--color-select);
   color: var(--color-on-select);
@@ -81,17 +108,27 @@ body {
   outline-offset: 3px;
 }
 
+/* High contrast mode paints a black plate behind every line of text. These
+   bring their own two colours, and the plates of the name hid the line below. */
+@media (forced-colors: active) {
+  .hero-name,
+  .nav-lang,
+  .tab,
+  .swatch {
+    forced-color-adjust: none;
+  }
+}
+
 /* Headings that receive focus programmatically (modal title) don't need a ring */
 [tabindex="-1"]:focus-visible {
   outline: none;
 }
 
-/* On the darker stage surfaces the focus ring switches to selection yellow */
 .on-dark :focus-visible {
-  outline-color: var(--color-select);
+  outline-color: var(--color-stage-text);
 }
 
-/* Thin, quiet scrollbar for horizontal strips (screenshot reel, thumbnails) */
+/* Thin, quiet scrollbar for horizontal strips (thumbnails) */
 .reel {
   scrollbar-width: thin;
   scrollbar-color: var(--color-line) transparent;
@@ -99,8 +136,7 @@ body {
 
 /*
   Debug draw (cheat code easter egg): outlines every element like an engine's
-  debug view. Colours follow the gizmo code: blue = layout blocks,
-  green = text, red = everything else.
+  debug view. Blue = layout blocks, green = text, red = everything else.
 */
 html[data-debug] body * {
   outline: 1px solid rgb(240 80 92 / 0.55);

@@ -24,7 +24,7 @@ export const projects = [
       pt: "Programador de gameplay e IA",
       fr: "Programmeur gameplay et IA",
     },
-    // The hero shows the first image; the card uses this one, so they differ.
+    // The TV shows the first image; the card uses this one, so they differ.
     cover: "images/psychasteniac_03.webp",
     images: [
       "images/psychasteniac_06.webp",
@@ -60,7 +60,7 @@ export const projects = [
       ],
       fr: [
         "Vue construite avec des SphereCasts dans six directions",
-        "Ouïe : pas et sources de bruit ont un rayon auquel la créature réagit",
+        "Ouïe\u00a0: pas et sources de bruit ont un rayon auquel la créature réagit",
         "Cligner des yeux fait perdre votre trace à la créature, avec un shader d'occlusion sur la caméra",
         "Des sauvegardes qui résistent à une fermeture du jeu en pleine écriture",
       ],
@@ -68,12 +68,12 @@ export const projects = [
     strengths: {
       en: "The hunt comes from what the creature sees and hears, not from a script, so it never plays out the same way twice.",
       pt: "A caçada vem do que a criatura vê e ouve, não de um roteiro, então nunca acontece do mesmo jeito duas vezes.",
-      fr: "La traque vient de ce que la créature voit et entend, pas d'un script : elle ne se déroule jamais deux fois de la même façon.",
+      fr: "La traque vient de ce que la créature voit et entend, pas d'un script\u00a0: elle ne se déroule jamais deux fois de la même façon.",
     },
     weaknesses: {
       en: "The six-direction casts are fine on a PC but expensive. On weaker hardware I'd limit them by distance.",
       pt: "As esferas em seis direções rodam bem no PC, mas custam caro. Em hardware mais fraco eu limitaria por distância.",
-      fr: "Les lancers dans six directions passent bien sur PC mais coûtent cher. Sur une machine plus faible, je les limiterais à une distance.",
+      fr: "Les lancers dans six directions passent bien sur PC mais coûtent cher. Sur une machine plus faible, je les limiterais selon la distance.",
     },
     facts: {
       team: {
@@ -157,7 +157,7 @@ export const projects = [
         "Sistema de armas em C++ em que recuo e dispersão vêm de curvas editáveis",
       ],
       fr: [
-        "Autorité serveur : l'issue des combats est décidée par le serveur, un client modifié ne peut donc pas tricher",
+        "Autorité serveur\u00a0: l'issue des combats est décidée par le serveur, un client modifié ne peut donc pas tricher",
         "Prédiction du mouvement côté client, corrigée quand le serveur n'est pas d'accord",
         "Handshake de connexion entre le service Node.js et le serveur Unreal avec des JWT signés",
         "Système d'armes en C++ où recul et dispersion viennent de courbes éditables",
@@ -207,7 +207,7 @@ export const projects = [
     howItWasMade: {
       en: "The garden is a set of rings around the tree, cut into lanes. Zombies rise from the tombstones and walk down their lane to the centre. The player can turn a ring, and the plants on it move along to another lane. Zombie stats live in data assets, so balancing doesn't need a code change.",
       pt: "O jardim é formado por anéis em volta da árvore, cortados em fileiras. Os zumbis saem das lápides e descem pela fileira até o centro. O jogador pode girar um anel, e as plantas vão junto para outra fileira. Os valores dos zumbis ficam em data assets, então balancear não exige mexer no código.",
-      fr: "Le jardin est fait d'anneaux autour de l'arbre, découpés en lignes. Les zombies sortent des tombes et descendent leur ligne jusqu'au centre. Le joueur peut faire tourner un anneau, et les plantes passent avec lui sur une autre ligne. Les valeurs des zombies sont dans des data assets : l'équilibrage ne demande aucun changement de code.",
+      fr: "Le jardin est fait d'anneaux autour de l'arbre, découpés en lignes. Les zombies sortent des tombes et descendent leur ligne jusqu'au centre. Le joueur peut faire tourner un anneau, et les plantes passent avec lui sur une autre ligne. Les valeurs des zombies sont dans des data assets\u00a0: l'équilibrage ne demande aucun changement de code.",
     },
     techWins: {
       en: [
@@ -225,14 +225,14 @@ export const projects = [
       fr: [
         "Grille circulaire avec des anneaux qui tournent en emportant leurs plantes",
         "Les plantes placées entre deux lignes visent le zombie le plus proche dans leur secteur",
-        "La dernière défense de l'arbre : quand un zombie l'atteint, une vague d'énergie nettoie cette ligne, une seule fois",
+        "La dernière défense de l'arbre\u00a0: quand un zombie l'atteint, une vague d'énergie nettoie cette ligne, une seule fois",
         "Tutoriel jouable en dix étapes",
       ],
     },
     strengths: {
       en: "The circle changes how you plan: there is no safe side, and turning one ring can save a lane.",
       pt: "O círculo muda o jeito de planejar: não existe lado seguro, e girar um anel pode salvar uma fileira.",
-      fr: "Le cercle change la façon de planifier : aucun côté n'est sûr, et tourner un anneau peut sauver une ligne.",
+      fr: "Le cercle change la façon de planifier\u00a0: aucun côté n'est sûr, et tourner un anneau peut sauver une ligne.",
     },
     weaknesses: {
       en: "The effect that shows where you can plant sometimes breaks mid-game, which gets in the way of placing plants.",
@@ -291,7 +291,7 @@ export const projects = [
     concept: {
       en: "A turn-based combat system: four hero classes, action points to spend each turn, and enemies that weigh their options before acting.",
       pt: "Um sistema de combate por turnos: quatro classes de herói, pontos de ação para gastar a cada turno e inimigos que pesam as opções antes de agir.",
-      fr: "Un système de combat au tour par tour : quatre classes de héros, des points d'action à dépenser chaque tour et des ennemis qui pèsent leurs options avant d'agir.",
+      fr: "Un système de combat au tour par tour\u00a0: quatre classes de héros, des points d'action à dépenser chaque tour et des ennemis qui pèsent leurs options avant d'agir.",
     },
     howItWasMade: {
       en: "The grid isn't drawn by hand. It's generated by firing vertical line traces over the level, so it follows whatever terrain is there. Dijkstra and BFS find which tiles a unit can reach, and climbing costs more than walking. The four classes (Vanguard, Duelist, Arcanist, Cleric) share one base class, and a state machine runs the turn order.",
@@ -321,7 +321,7 @@ export const projects = [
     strengths: {
       en: "Combat rules live apart from the HUD, so the UI can change without touching the game logic.",
       pt: "As regras de combate ficam separadas do HUD, então dá para trocar a interface sem mexer na lógica.",
-      fr: "Les règles de combat sont séparées du HUD : on peut changer l'interface sans toucher à la logique.",
+      fr: "Les règles de combat sont séparées du HUD\u00a0: on peut changer l'interface sans toucher à la logique.",
     },
     weaknesses: {
       en: "The grid is built in one go. On a very large map (200×200 tiles and up) I'd split it into chunks to avoid a hitch.",
@@ -441,11 +441,11 @@ export const projects = [
     featured: false,
     title: "Space Shooter Pro",
     type: {
-      en: "Arcade shoot 'em up",
-      pt: "Shoot 'em up arcade",
-      fr: "Shoot 'em up d'arcade",
+      en: "Vertical scrolling shoot 'em up",
+      pt: "Shoot 'em up de rolagem vertical",
+      fr: "Shoot 'em up à défilement vertical",
     },
-    tech: ["Unity", "C#", "Object pooling", "Coroutines"],
+    tech: ["C++", "SDL2", "Object pooling", "Tile maps"],
     role: {
       en: "Gameplay programmer",
       pt: "Programador de gameplay",
@@ -454,52 +454,50 @@ export const projects = [
     images: ["images/spaceshooter.webp"],
     videos: [],
     concept: {
-      en: "A 2.5D arcade shooter with a lot of bullets on screen. The goal was to keep it smooth when the screen fills up.",
-      pt: "Um shooter arcade 2.5D com muita bala na tela. O objetivo era manter tudo fluido quando a tela enche.",
-      fr: "Un shooter d'arcade 2.5D avec beaucoup de projectiles à l'écran. Le but : rester fluide quand l'écran se remplit.",
+      en: "A shooter made with no engine, just C++ and SDL2. The background scrolls vertically, the way games did on old tube TVs.",
+      pt: "Um jogo de nave feito sem engine, só com C++ e SDL2. O cenário rola na vertical, como nos jogos das antigas TVs de tubo.",
+      fr: "Un shooter fait sans moteur, seulement en C++ avec SDL2. Le décor défile à la verticale, comme les jeux des vieilles télés à tube.",
     },
     howItWasMade: {
-      en: "Lasers, enemy ships and particles all come from one generic object pool, so nothing is created or destroyed in the middle of a wave. Fire modes are stacked on top of the base weapon, and each power-up runs its own timer in a coroutine.",
-      pt: "Lasers, naves inimigas e partículas saem todos de um pool genérico de objetos, então nada é criado ou destruído no meio de uma onda. Os modos de tiro se somam à arma base, e cada power-up roda o próprio timer numa corrotina.",
-      fr: "Lasers, vaisseaux ennemis et particules sortent tous d'un pool d'objets générique : rien n'est créé ni détruit en pleine vague. Les modes de tir s'ajoutent à l'arme de base, et chaque power-up gère son propre minuteur dans une coroutine.",
+      en: "The background is a tile map read from a CSV file. The camera moves up the map and the game draws only the rows that fit on screen. Bullets come from a pool allocated once: the free ones form a linked list that reuses the bullet's own memory, so firing means taking the first one off the list.",
+      pt: "O cenário é um mapa de tiles lido de um arquivo CSV. A câmera sobe pelo mapa e o jogo desenha só as fileiras que cabem na tela. As balas vêm de um pool alocado uma única vez: as livres formam uma lista encadeada que usa a memória da própria bala, então atirar é pegar a primeira da lista.",
+      fr: "Le décor est une carte de tuiles lue dans un fichier CSV. La caméra remonte la carte et le jeu ne dessine que les rangées visibles. Les balles viennent d'un pool alloué une seule fois\u00a0: celles qui sont libres forment une liste chaînée qui réutilise la mémoire de la balle, donc tirer revient à prendre la première de la liste.",
     },
     techWins: {
       en: [
-        "One generic object pool for lasers, enemies and particles, to avoid GC spikes during waves",
-        "Fire modes like triple shot and spread, added on top of the base weapon",
-        "Power-ups that stack, each with its own timer",
-        "Ship movement clamped and wrapped at the screen edges",
+        "Pool of 100,000 bullets allocated up front, with the free list stored inside the bullets",
+        "Special shot that curses an enemy: it turns around and fires at its nearest neighbour",
+        "Six waves, and the last one is a boss with a ring of 72 bullets and a laser that warns before it fires",
+        "Keyboard and gamepad go through the same action map",
       ],
       pt: [
-        "Um pool genérico para lasers, inimigos e partículas, para evitar picos do GC durante as ondas",
-        "Modos de tiro como triple shot e spread, somados à arma base",
-        "Power-ups acumuláveis, cada um com o próprio timer",
-        "Movimento da nave limitado e espelhado nas bordas da tela",
+        "Pool de 100 mil balas alocado de uma vez, com a lista de livres guardada dentro das próprias balas",
+        "Tiro especial que amaldiçoa um inimigo: ele se vira e atira no vizinho mais próximo",
+        "Seis ondas, e a última é um chefe com um anel de 72 balas e um laser que avisa antes de disparar",
+        "Teclado e controle passam pelo mesmo mapa de ações",
       ],
       fr: [
-        "Un pool générique pour lasers, ennemis et particules, pour éviter les pics du GC pendant les vagues",
-        "Modes de tir comme le triple tir et la dispersion, ajoutés à l'arme de base",
-        "Power-ups cumulables, chacun avec son propre minuteur",
-        "Déplacement du vaisseau limité et bouclé aux bords de l'écran",
+        "Pool de 100 000 balles alloué d'un coup, avec la liste des balles libres rangée dans les balles elles-mêmes",
+        "Tir spécial qui maudit un ennemi\u00a0: il se retourne et tire sur son voisin le plus proche",
+        "Six vagues, la dernière étant un boss avec un anneau de 72 balles et un laser qui prévient avant de tirer",
+        "Clavier et manette passent par la même table d'actions",
       ],
     },
     strengths: {
-      en: "It stays at 60 FPS when the screen is full, and the ship responds the moment you press a key.",
-      pt: "Fica em 60 FPS com a tela cheia, e a nave responde no instante em que você aperta a tecla.",
-      fr: "Il reste à 60 FPS écran plein, et le vaisseau répond dès qu'on appuie sur une touche.",
+      en: "With no engine in the way, the whole frame is in plain sight: input, update and render, each one timed.",
+      pt: "Sem engine no meio, o frame inteiro fica à vista: entrada, atualização e desenho, cada etapa com o tempo medido.",
+      fr: "Sans moteur entre les deux, toute la frame est visible\u00a0: entrées, mise à jour et rendu, avec le temps de chaque étape mesuré.",
     },
     weaknesses: {
-      en: "Everything happens on a single plane. Real 3D flight would be the next step.",
-      pt: "Tudo acontece num único plano. Voo em 3D de verdade seria o próximo passo.",
-      fr: "Tout se passe sur un seul plan. Un vrai vol en 3D serait l'étape suivante.",
+      en: "The game walks through the whole bullet pool every frame, even the empty slots. A separate list of active bullets would fix that.",
+      pt: "O jogo percorre o pool inteiro de balas a cada frame, até as posições vazias. Uma lista só com as balas ativas resolveria.",
+      fr: "Le jeu parcourt tout le pool de balles à chaque frame, même les places vides. Une liste des balles actives réglerait ça.",
     },
-    // TODO: preencha com os dados reais e descomente (campos vazios não aparecem no site)
+    // TODO: fill in the real data and uncomment (empty fields don't show on the site)
     // facts: {
-    //   team: { pt: "Solo", en: "Solo", fr: "Solo" },
+    //   team: { pt: "Projeto solo", en: "Solo project", fr: "Projet solo" },
     //   duration: { pt: "X semanas", en: "X weeks", fr: "X semaines" },
-    //   context: { pt: "Projeto pessoal", en: "Personal project", fr: "Projet personnel" },
     // },
-    // myWork: { pt: ["..."], en: ["..."], fr: ["..."] },
     links: { demo: "#" },
   },
   {
@@ -533,7 +531,7 @@ export const projects = [
     howItWasMade: {
       en: "Each mechanic is its own ActorComponent, so it can be dropped onto any actor. Picking objects up uses UPhysicsHandleComponent; interaction uses line traces against an interface, so new interactable objects don't need changes to the player.",
       pt: "Cada mecânica é um ActorComponent separado, então pode ser colocada em qualquer ator. Pegar objetos usa o UPhysicsHandleComponent; a interação usa line traces contra uma interface, então objetos novos não exigem mudanças no jogador.",
-      fr: "Chaque mécanique est un ActorComponent à part, qu'on peut poser sur n'importe quel acteur. Ramasser des objets passe par UPhysicsHandleComponent ; l'interaction utilise des line traces sur une interface, donc un nouvel objet interactif ne demande aucun changement côté joueur.",
+      fr: "Chaque mécanique est un ActorComponent à part, qu'on peut poser sur n'importe quel acteur. Ramasser des objets passe par UPhysicsHandleComponent\u00a0; l'interaction utilise des line traces sur une interface, donc un nouvel objet interactif ne demande aucun changement côté joueur.",
     },
     techWins: {
       en: [
@@ -549,9 +547,9 @@ export const projects = [
         "Garra de física em C++ com amortecimento linear e angular",
       ],
       fr: [
-        "Chute de balle : en zoomant, l'arme affiche l'arc du projectile avant le tir",
-        "Possession : viser un autre personnage, puis le distraire, le posséder ou le faire paniquer",
-        "Mode façon VATS : viser une partie du corps (tête, torse, bras, jambes) et voir la chance de toucher pour chacune",
+        "Chute de balle\u00a0: en zoomant, l'arme affiche l'arc du projectile avant le tir",
+        "Possession\u00a0: viser un autre personnage, puis le distraire, le posséder ou le faire paniquer",
+        "Mode façon VATS\u00a0: viser une partie du corps (tête, torse, bras, jambes) et voir la chance de toucher pour chacune",
         "Préhension physique en C++ avec amortissement linéaire et angulaire",
       ],
     },

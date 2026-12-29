@@ -3,23 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hosch Alef | Game Programmer</title>
+    <title>Hosch Alef | Game programmer</title>
     <meta name="description" content="Hosch Alef, game programmer. I program gameplay in C++ with Unreal and C# with Unity, and make design ideas feel good to play." />
     <meta name="keywords" content="Game Programmer, Gameplay Programmer, Unreal Engine 5, Unity, C++, C#, Game Development, Server Authority, AI Systems" />
     <meta name="author" content="Hosch Alef" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#1b1d22" />
+    <meta name="theme-color" content="#171113" />
     <link rel="canonical" href="https://loboodst.github.io/siteportifolio/" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hosch Alef Portfolio" />
     <meta property="og:url" content="https://loboodst.github.io/siteportifolio/" />
-    <meta property="og:title" content="Hosch Alef | Game Programmer" />
+    <meta property="og:title" content="Hosch Alef | Game programmer" />
     <meta property="og:description" content="Hosch Alef, game programmer. I program gameplay in C++ with Unreal and C# with Unity, and make design ideas feel good to play." />
     <meta property="og:image" content="https://loboodst.github.io/siteportifolio/images/social_card.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A crooked, storybook room at night. On the wall: Hosch Alef, game programmer." />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="pt_BR" />
     <meta property="og:locale:alternate" content="fr_FR" />
@@ -27,7 +28,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://loboodst.github.io/siteportifolio/" />
-    <meta name="twitter:title" content="Hosch Alef | Game Programmer" />
+    <meta name="twitter:title" content="Hosch Alef | Game programmer" />
     <meta name="twitter:description" content="Hosch Alef, game programmer. I program gameplay in C++ with Unreal and C# with Unity, and make design ideas feel good to play." />
     <meta name="twitter:image" content="https://loboodst.github.io/siteportifolio/images/social_card.jpg" />
 
@@ -38,7 +39,13 @@
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'; object-src 'none'; base-uri 'self';"
     />
 
-    <link rel="icon" type="image/png" href="%BASE_URL%images/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%images/logo_icon.svg" />
+    <link rel="icon" type="image/png" sizes="180x180" href="%BASE_URL%images/logo_icon.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%images/logo_icon.png" />
+
+    <!-- The two faces of the first screen, so his name never shows in another one -->
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/amarante-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/kreon-latin-wght-normal.woff2" crossorigin />
 
     <!-- Structured data: lets search engines show the name, role and profiles -->
     <script type="application/ld+json">
@@ -46,7 +53,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Hosch Alef",
-        "jobTitle": "Game Programmer",
+        "jobTitle": "Game programmer",
         "url": "https://loboodst.github.io/siteportifolio/",
         "image": "https://loboodst.github.io/siteportifolio/images/photo_portifolio.png",
         "sameAs": [
@@ -58,7 +65,23 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- The stand-in keeps the page tall enough for a reload to come back to
+         where it was; React replaces it. -->
+    <div id="root"><div class="storeys-coming"></div></div>
+    <noscript>
+      <style>#root { display: none; }</style>
+      <div class="no-script">
+        <h1>Hosch Alef</h1>
+        <p>Game programmer. I program gameplay in C++ with Unreal and C# with Unity.</p>
+        <p>This page is drawn by JavaScript, which is off in your browser. My CV and links work without it.</p>
+        <ul>
+          <li><a href="%BASE_URL%CV/Hosch_Alef_CV2.pdf">CV (PDF)</a></li>
+          <li><a href="mailto:alefah.ah@gmail.com">alefah.ah@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/alefhosch/">LinkedIn</a></li>
+          <li><a href="https://github.com/LOBOodst">GitHub</a></li>
+        </ul>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

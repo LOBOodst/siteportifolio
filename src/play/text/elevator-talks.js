@@ -1,0 +1,77 @@
+// A short conversation in a stuck lift. The lines themselves live with the
+// scene, in sketches/elevator-talks/scene.js.
+export const text = {
+  goal: {
+    pt: "O elevador parou entre dois andares e você não está só. Converse e responda antes que a linha queime.",
+    en: "The lift has stopped between two floors and you are not alone. Talk, and answer before the thread burns out.",
+    fr: "L'ascenseur s'est arrêté entre deux étages, et vous avez de la compagnie. Parlez, et répondez avant que le fil ne brûle.",
+  },
+  controls: {
+    pt: "Clique numa resposta ou use as teclas 1, 2 e 3. Espaço ou clique adianta a fala.",
+    en: "Click an answer or use the keys 1, 2 and 3. Space or a click moves the line along.",
+    fr: "Cliquez sur une réponse ou utilisez les touches 1, 2 et 3. Espace ou un clic fait avancer la réplique.",
+  },
+  touch: {
+    pt: "Toque numa resposta. Toque na cena para adiantar a fala. Ficar em silêncio também é responder.",
+    en: "Tap an answer. Tap the scene to move the line along. Saying nothing is also an answer.",
+    fr: "Touchez une réponse. Touchez la scène pour faire avancer la réplique. Se taire, c'est aussi répondre.",
+  },
+  xray: {
+    pt: "À esquerda está a árvore do diálogo, lida dos mesmos dados que a cena. A linha vermelha é o seu caminho. A confiança e as marcas nas etiquetas são o que a conversa lembra de você, e cada resposta mostra a condição dela. As barrinhas mostram o tempo de cada letra.",
+    en: "On the left is the dialogue tree, read from the same data as the scene. The red line is your path. The trust value and the flags on the paper tags are what the talk remembers about you, and each answer shows its condition. The small bars show how long each letter takes.",
+    fr: "À gauche, l'arbre du dialogue, lu dans les mêmes données que la scène. La ligne rouge est votre chemin. La confiance et les marques sur les étiquettes sont ce que la conversation retient de vous, et chaque réponse montre sa condition. Les petites barres montrent la durée de chaque lettre.",
+  },
+  pad: [],
+  words: {
+    pt: {
+      he: "Homem da caixa",
+      you: "Você",
+      all: "Todos",
+      quiet: "...",
+      goodbye: "Adeus,",
+      me: "você",
+      trust: "confiança",
+      flag: "marca",
+      flags: {
+        alarm: "alarme",
+        name: "nome",
+        boss: "chefe",
+      },
+      free: "sem condição",
+      speed: "{n} letras por segundo",
+      ends: { party: "a festa", boss: "o chefe", fork: "o garfo" },
+    },
+    en: {
+      he: "Man with the box",
+      you: "You",
+      all: "Everyone",
+      quiet: "...",
+      goodbye: "Goodbye,",
+      me: "you",
+      trust: "trust",
+      flag: "flag",
+      flags: { alarm: "alarm", name: "name", boss: "boss" },
+      free: "no condition",
+      speed: "{n} letters per second",
+      ends: { party: "the party", boss: "the boss", fork: "the fork" },
+    },
+    fr: {
+      he: "L'homme à la boîte",
+      you: "Vous",
+      all: "Tout le monde",
+      quiet: "...",
+      goodbye: "Adieu,",
+      me: "vous",
+      trust: "confiance",
+      flag: "marque",
+      flags: {
+        alarm: "alarme",
+        name: "nom",
+        boss: "chef",
+      },
+      free: "sans condition",
+      speed: "{n} lettres par seconde",
+      ends: { party: "la fête", boss: "le chef", fork: "la fourchette" },
+    },
+  },
+};

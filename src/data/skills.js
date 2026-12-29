@@ -60,8 +60,26 @@ export const engineeringDomains = [
           fr: "Architecture Actor/Component d'Unreal, gestion du tick et delegates découplés.",
         },
       },
+      {
+        label: {
+          pt: "Memória e pools",
+          en: "Memory and pools",
+          fr: "Mémoire et pools",
+        },
+        desc: {
+          pt: "Pool de balas alocado uma única vez, com a lista de livres guardada na memória das próprias balas. Em C++ puro, com SDL2.",
+          en: "A bullet pool allocated once, with the free list kept in the bullets' own memory. Plain C++ with SDL2.",
+          fr: "Un pool de balles alloué une seule fois, avec la liste des balles libres dans leur propre mémoire. En C++ pur, avec SDL2.",
+        },
+      },
     ],
-    projects: ["fps-lan", "gravebloom", "tactical-rpg", "unreal-playground"],
+    projects: [
+      "fps-lan",
+      "gravebloom",
+      "tactical-rpg",
+      "space-shooter-pro",
+      "unreal-playground",
+    ],
   },
   {
     id: "gameplay",
@@ -99,14 +117,14 @@ export const engineeringDomains = [
       },
       {
         label: {
-          pt: "Object pooling",
-          en: "Object pooling",
-          fr: "Object pooling",
+          pt: "Física e encaixes",
+          en: "Physics and sockets",
+          fr: "Physique et sockets",
         },
         desc: {
-          pt: "Pools pré-alocados para evitar picos de garbage collection nas ondas de projéteis.",
-          en: "Pre-allocated pools to avoid garbage collection spikes during bullet waves.",
-          fr: "Pools pré-alloués pour éviter les pics de garbage collection pendant les vagues de projectiles.",
+          pt: "Sockets que conferem o tipo e a orientação da peça, e juntas com amortecimento para o conjunto não tremer.",
+          en: "Sockets that check a part's type and orientation, and damped joints so the assembly doesn't shake.",
+          fr: "Des sockets qui vérifient le type et l'orientation de la pièce, et des joints amortis pour que l'ensemble ne tremble pas.",
         },
       },
       {
@@ -122,12 +140,7 @@ export const engineeringDomains = [
         },
       },
     ],
-    projects: [
-      "psychastenia",
-      "garage-war",
-      "space-shooter-pro",
-      "elevator-talks",
-    ],
+    projects: ["psychastenia", "garage-war", "elevator-talks"],
   },
   {
     id: "tooling",

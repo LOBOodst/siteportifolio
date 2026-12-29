@@ -1,0 +1,26 @@
+/* The storeys under the room: gallery, workshop, study, cellar. */
+
+@utility rounded-soft {
+  border-radius: 3px;
+}
+
+.storey {
+  position: relative;
+  padding-block: 5rem 6rem;
+  background-color: var(--color-paper);
+  background-image: var(--wall);
+  background-size: 176px 440px;
+  overflow: clip;
+}
+
+.storey-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 4.6rem);
+  line-height: 1;
+  color: var(--color-ink);
+}
+.storey-title {
+  text-shadow:
+    0.025em 0.03em 0 #0b0708,
+    0.05em 0.06em 0 var(--color-brand);
+}

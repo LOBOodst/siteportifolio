@@ -1,99 +1,207 @@
-import { FileText, MapPin } from "lucide-react";
-import { motion } from "motion/react";
+import { FileText } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../context/ThemeContext";
 import { getAssetUrl } from "../../utils/media";
 import { GithubIcon, LinkedinIcon } from "../common/Icons";
-import { GameViewport } from "./GameViewport";
-import { SelectedName } from "./SelectedName";
+import { calm } from "../common/physical";
+import { HatButton } from "./HatButton";
+import { LivingRoom } from "./LivingRoom";
 
-const ease = [0.22, 1, 0.36, 1];
+const NAME = "Hosch Alef";
+// Only for the arrival: how crooked each letter hangs before it drops, degrees.
+const TILT = [-9, 13, -7, 10, -11, 8, -12, 14, -9];
+const SEEN = "hosch_arrived";
+const LONG_FRAME = 40; // ms
+const MOST_SHIFT = 250; // ms the arrival may wait for the room to be drawn
+const ARRIVAL_MS = 1400 + MOST_SHIFT;
+
+/** The name, letter by letter, so each one can lean its own way. */
+const Name = ({ lettersRef }) => {
+  let n = -1;
+  return (
+    <h1 ref={lettersRef} className="hero-name" aria-label={NAME}>
+      <span aria-hidden="true">
+        {NAME.split(" ").map((word) => (
+          <span key={word} className="hero-word">
+            {[...word].map((c, i) => {
+              n += 1;
+              return (
+                <span
+                  key={`${word}${i}`}
+                  className="hero-letter"
+                  style={{ "--n": n, "--tilt": `${TILT[n]}deg` }}
+                >
+                  {c}
+                </span>
+              );
+            })}
+          </span>
+        ))}
+      </span>
+    </h1>
+  );
+};
+
+/**
+ * The arrival plays once per visit, only for someone who lands on the first
+ * screen and has not asked for less motion. It is all CSS and the resting state
+ * is the normal page, so late or broken scripts can't leave anything hidden.
+ */
+const useArrival = (textRef) => {
+  const [arriving, setArriving] = useState(() => {
+    if (window.location.hash || window.scrollY > 40 || calm()) return false;
+    try {
+      return !sessionStorage.getItem(SEEN);
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    if (!arriving) return;
+
+    // The room is painted while the hat is, and that can freeze a slow machine
+    // for a few frames. Same rule as a game loop: a long frame doesn't count,
+    // so the timeline is pushed back instead of skipping half a brush stroke.
+    let last = performance.now();
+    let shifted = 0;
+    let raf = requestAnimationFrame(function tick() {
+      const now = performance.now();
+      const lost = Math.min(now - last - LONG_FRAME, MOST_SHIFT - shifted);
+      last = now;
+      if (lost > 0) {
+        shifted += lost;
+        for (const a of textRef.current.getAnimations({ subtree: true }))
+          if (a.animationName && a.startTime !== null) a.startTime += lost;
+      }
+      raf = requestAnimationFrame(tick);
+    });
+
+    const timer = setTimeout(() => {
+      setArriving(false);
+      try {
+        sessionStorage.setItem(SEEN, "1");
+      } catch {
+        // Storage blocked: it plays again on the next load, nothing worse.
+      }
+    }, ARRIVAL_MS);
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
+    };
+  }, [arriving, textRef]);
+  return arriving;
+};
 
 export const HeroSection = () => {
   const { t, profileConfig } = useTheme();
+  const rootRef = useRef(null);
+  const textRef = useRef(null);
+  const captionRef = useRef(null);
+  const lettersRef = useRef(null);
+  const arriving = useArrival(textRef);
+
+  // The hat comes back down on "osc": they give a little under the weight.
+  const knockLetters = () => {
+    const letters = lettersRef.current?.querySelectorAll(".hero-letter") ?? [];
+    [...letters].slice(0, 5).forEach((el, i) => {
+      const under = i > 0 && i < 4;
+      el.animate(
+        [
+          { translate: "0 0", scale: "1 1", easing: "ease-out" },
+          {
+            translate: under ? "0 0.035em" : "0 0",
+            scale: under ? "1.05 0.9" : "1 1",
+            offset: 0.18,
+            easing: "ease-out",
+          },
+          {
+            translate: under ? "0 -0.05em" : "0 -0.025em",
+            scale: under ? "0.98 1.03" : "1 1",
+            offset: 0.5,
+            easing: "ease-in-out",
+          },
+          { translate: "0 0", scale: "1 1" },
+        ],
+        { duration: 420, delay: Math.abs(i - 2) * 22 },
+      );
+    });
+  };
 
   return (
-    <header id="home" className="pt-24 sm:pt-28 pb-16 sm:pb-24">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.95rem] text-ink-2 mb-4"
-        >
-          <span className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="w-2.5 h-2.5 bg-select" />
-            {t.statusAvailable}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin aria-hidden="true" className="w-4 h-4 text-ink-3" />
-            {t.location}
-          </span>
-        </motion.p>
+    <header
+      id="home"
+      ref={rootRef}
+      className={`hero ${arriving ? "hero-arriving" : ""}`}
+    >
+      <div className="hero-inner">
+        <div ref={textRef} className="hero-text">
+          {/* One drawing: the hat sits in the dip between the H and the h. */}
+          <div className="hero-title">
+            <HatButton
+              label={t.tipHat}
+              paint={arriving}
+              onLand={knockLetters}
+            />
+            <Name lettersRef={lettersRef} />
+          </div>
+          <p className="hero-role">{t.heroRole}</p>
+          <p className="hero-summary">{t.heroSummary}</p>
 
-        <SelectedName>Hosch Alef</SelectedName>
+          <div className="hero-buttons">
+            <a href="#tour-projects" className="btn btn-main">
+              {t.exploreProjects}
+            </a>
+            <a
+              href={getAssetUrl(profileConfig.cvPath)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-second"
+            >
+              <FileText aria-hidden="true" className="w-4 h-4" />
+              {t.downloadCV}
+            </a>
+          </div>
 
-        <div className="mt-12 sm:mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.12, ease }}
-            className="lg:col-span-5"
-          >
-            <p className="semiwide text-xl sm:text-[1.65rem] font-bold leading-snug text-ink mb-4">
-              Game Programmer
-            </p>
-            <p className="text-ink-2 text-lg leading-relaxed max-w-[60ch]">
-              {t.heroSummary}
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+          <ul className="hero-links">
+            <li>
               <a
-                href="#tour-projects"
-                className="inline-flex items-center px-5 py-3 rounded-md bg-select text-on-select font-bold hover:bg-select-deep transition-colors"
-              >
-                {t.exploreProjects}
-              </a>
-              <a
-                href={getAssetUrl(profileConfig.cvPath)}
+                href={profileConfig.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-md border-2 border-ink text-ink font-bold hover:bg-ink hover:text-paper transition-colors"
               >
-                <FileText aria-hidden="true" className="w-4 h-4" />
-                {t.downloadCV}
+                <GithubIcon className="w-5 h-5" />
+                GitHub
               </a>
-              <span className="flex items-center -ml-3">
-                <a
-                  href={profileConfig.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="p-3 rounded-md text-ink hover:bg-raised transition-colors"
-                >
-                  <GithubIcon className="w-5 h-5" />
-                </a>
-                <a
-                  href={profileConfig.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="p-3 rounded-md text-ink hover:bg-raised transition-colors"
-                >
-                  <LinkedinIcon className="w-5 h-5" />
-                </a>
-              </span>
-            </div>
-          </motion.div>
+            </li>
+            <li>
+              <a
+                href={profileConfig.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <LinkedinIcon className="w-5 h-5" />
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="#contact">{t.contactBtn}</a>
+            </li>
+          </ul>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease }}
-            className="min-w-0 lg:col-span-7"
-          >
-            <GameViewport />
-          </motion.div>
+          <p className="hero-status">
+            <span>{t.statusAvailable}</span> <span>{t.location}</span>
+          </p>
         </div>
+      </div>
+
+      {/* After the text, so the keyboard reaches the main links first. */}
+      <LivingRoom rootRef={rootRef} textRef={textRef} captionRef={captionRef} />
+
+      <div ref={captionRef} className="hero-caption">
+        <p className="hero-hint">
+          <span className="for-mouse">{t.roomHint}</span>
+          <span className="for-touch">{t.roomHintTouch}</span>
+        </p>
       </div>
     </header>
   );

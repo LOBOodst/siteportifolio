@@ -32,7 +32,7 @@ const detectInitialLang = () => {
 };
 
 const projectFromHash = () => {
-  const id = decodeURIComponent(window.location.hash.replace("#", ""));
+  const id = window.location.hash.slice(1);
   return projects.find((p) => p.id === id) || null;
 };
 
@@ -55,8 +55,12 @@ export const ThemeProvider = ({ children }) => {
   }, []);
 
   useEffect(() => {
+    const { name } = profileConfig;
     document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
-  }, [lang]);
+    document.title = activeProject
+      ? `${activeProject.title} | ${name}`
+      : `${name} | ${translations[lang].heroRole}`;
+  }, [lang, activeProject]);
 
   // Back/forward buttons and pasted deep links (#fps-lan) open or close the modal.
   useEffect(() => {

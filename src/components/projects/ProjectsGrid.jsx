@@ -1,7 +1,11 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { useTheme } from "../../context/ThemeContext";
+import { paintSkirt, SKIRT } from "../../scene/night/shelf";
 import { EngineSwatch } from "../common/EngineMark";
+import { Painted } from "../common/Painted";
+import { Sconce } from "./Candles";
+import { GameShelf } from "./GameShelf";
 import { ProjectCard } from "./ProjectCard";
 
 const usesCpp = (p) =>
@@ -9,6 +13,30 @@ const usesCpp = (p) =>
 const usesCsharp = (p) =>
   p.tech.some((t) => t.includes("C#") || t.includes("Unity"));
 
+const FRAMES = ["briar", "planks"];
+const settle = { type: "spring", stiffness: 130, damping: 19, mass: 1.1 };
+
+/** The board along the bottom of the wall, as long as the wall is. */
+const Skirting = () => (
+  <div className="skirting" aria-hidden="true">
+    <Painted
+      cap={1.5}
+      paint={(ctx, w) => {
+        for (let x = 0; x < w; x += SKIRT.w) {
+          ctx.save();
+          ctx.translate(x, 0);
+          paintSkirt(ctx);
+          ctx.restore();
+        }
+      }}
+    />
+  </div>
+);
+
+/**
+ * The gallery storey: two games hung large on the wall, the others in boxes on
+ * a shelf that stands on the floor. The filter works on both.
+ */
 export const ProjectsGrid = () => {
   const { t, projects } = useTheme();
   const [filter, setFilter] = useState("all");
@@ -18,26 +46,21 @@ export const ProjectsGrid = () => {
     { id: "cpp", label: t.filterCpp, match: usesCpp, family: "unreal" },
     { id: "csharp", label: t.filterCsharp, match: usesCsharp, family: "unity" },
   ];
-  const active = filters.find((f) => f.id === filter) || filters[0];
-  const visible = projects.filter(active.match);
-
-  // With no filter, featured projects get the large layout up top.
-  const featured = filter === "all" ? visible.filter((p) => p.featured) : [];
-  const rest = visible.filter((p) => !featured.includes(p));
+  const { match } = filters.find((f) => f.id === filter) || filters[0];
+  const [hung, boxed] = useSplit(projects);
 
   return (
     <section
       id="tour-projects"
       aria-labelledby="projects-heading"
-      className="py-16 sm:py-24 border-t border-line"
+      className="storey storey-gallery"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <Sconce />
+      <Skirting />
+      <div className="gallery">
+        <div className="gallery-head">
           <div className="max-w-2xl">
-            <h2
-              id="projects-heading"
-              className="wide font-black text-ink tracking-tight text-4xl sm:text-5xl"
-            >
+            <h2 id="projects-heading" className="storey-title">
               {t.projectsHeading}
             </h2>
             <p className="mt-4 text-ink-2 text-lg leading-relaxed">
@@ -45,19 +68,15 @@ export const ProjectsGrid = () => {
             </p>
           </div>
 
-          <fieldset className="flex gap-1 shrink-0">
-            <legend className="sr-only">{t.stackLabel}</legend>
+          <fieldset className="tabs">
+            <legend className="sr-only">{t.filterLabel}</legend>
             {filters.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id)}
                 aria-pressed={filter === f.id}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-sm font-semibold transition-colors ${
-                  filter === f.id
-                    ? "bg-ink text-paper"
-                    : "text-ink-2 hover:text-ink hover:bg-raised"
-                }`}
+                className="tab"
               >
                 {f.family && <EngineSwatch family={f.family} />}
                 {f.label}
@@ -66,36 +85,46 @@ export const ProjectsGrid = () => {
           </fieldset>
         </div>
 
-        {featured.length > 0 && (
-          <ul className="space-y-16 sm:space-y-20 mb-16 sm:mb-20">
-            {featured.map((project) => (
-              <li key={project.id}>
-                <ProjectCard project={project} variant="feature" />
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <motion.ul
-          layout
-          className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        <ul className="hung-list" aria-label={t.galleryLabel}>
           <AnimatePresence mode="popLayout" initial={false}>
-            {rest.map((project) => (
-              <motion.li
-                key={project.id}
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                <ProjectCard project={project} />
-              </motion.li>
-            ))}
+            {hung.filter(match).map((project) => {
+              const i = hung.indexOf(project);
+              return (
+                <motion.li
+                  key={project.id}
+                  layout="position"
+                  initial={{ opacity: 0, y: -26 }}
+                  animate={{ opacity: 1, y: 0, rotate: 0 }}
+                  exit={{
+                    opacity: 0,
+                    y: 90,
+                    rotate: i % 2 ? 3 : -3,
+                    transition: { duration: 0.28, ease: [0.5, 0, 0.9, 0.5] },
+                  }}
+                  transition={settle}
+                >
+                  <ProjectCard
+                    project={project}
+                    frame={FRAMES[i % FRAMES.length]}
+                    flip={i % 2 === 1}
+                  />
+                </motion.li>
+              );
+            })}
           </AnimatePresence>
-        </motion.ul>
+        </ul>
+
+        <motion.div layout="position" transition={settle}>
+          <GameShelf projects={boxed} visible={boxed.filter(match)} />
+        </motion.div>
       </div>
     </section>
   );
 };
+
+/** The featured games hang on the wall, the others stand on the shelf. */
+const useSplit = (projects) =>
+  useState(() => [
+    projects.filter((p) => p.featured),
+    projects.filter((p) => !p.featured),
+  ])[0];

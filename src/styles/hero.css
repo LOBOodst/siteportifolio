@@ -1,0 +1,794 @@
+/* The room: words on the bare wall, objects around them, caption on the cut floor. */
+
+.hero {
+  /* Sizes follow the room, which is drawn from the smaller of width and height. */
+  --hero-h: max(100svh, 45rem);
+  --body: clamp(1rem, min(1.14vw, calc(var(--hero-h) * 0.0178)), 1.4rem);
+  --column: calc(var(--body) * 30.6);
+  --hat: 1.06em;
+  /* The name is 4.5 letter sizes long and stays inside the torn paper. */
+  --title: min(
+    calc((var(--column) + clamp(1.8rem, 2.78vw, 3.4rem) + 0.6rem) / 4.6),
+    calc(var(--hero-h) * 0.142)
+  );
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--hero-h);
+  overflow: hidden;
+  background: var(--color-paper);
+  isolation: isolate;
+  /* A press that misses a toy must not start marking the words. */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hero-inner {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: calc(4rem + var(--hero-h) * 0.07) 1.5rem 0;
+  pointer-events: none;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 3;
+  max-width: var(--column);
+  font-size: var(--body);
+}
+.hero-text :is(p, h1) {
+  user-select: text;
+  -webkit-user-select: text;
+}
+/* A box behind each crooked letter would hide the hat and the line below. */
+.hero-name ::selection {
+  color: var(--color-accent);
+  background: transparent;
+}
+.hero-text > * {
+  pointer-events: auto;
+}
+
+/* ------------------------------------------------------ hat and name */
+
+/*
+  One lockup. The hat rests in the dip between the two tall letters of "Hosch",
+  on the backs of o, s and c. Everything here is in units of the name's size.
+*/
+.hero-title {
+  position: relative;
+  width: max-content;
+  margin-left: -0.06em;
+  font-size: var(--title);
+  pointer-events: none;
+}
+.hero-hat {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: var(--hat);
+  margin-left: calc(1.32em - var(--hat) * 0.46);
+  margin-bottom: -0.27em;
+  font-size: inherit;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero-hat:focus-visible {
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.hero-hat-turn {
+  display: block;
+}
+.hero-hat .hero-hat-tag {
+  left: calc(100% + 0.5rem);
+  top: 34%;
+  font-size: 1.1rem;
+  transform: translate(-14px, 0) rotate(-6deg) scale(0.85);
+}
+.hero-hat:is(:hover, :focus-visible) .hero-hat-tag.hero-hat-tag {
+  opacity: 1;
+  transform: translate(0, 0) rotate(-2deg);
+}
+@media (hover: none) {
+  .hero-hat:not(:focus-visible) .hero-hat-tag.hero-hat-tag {
+    opacity: 0;
+  }
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: 1em;
+  line-height: 0.95;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.hero-word + .hero-word {
+  margin-left: 0.22em;
+}
+
+/* Cut out with scissors, so no two letters sit alike. */
+.hero-letter {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.3, 1.9, 0.5, 1);
+  pointer-events: auto;
+  text-shadow:
+    0.022em 0.03em 0 #0b0708,
+    0.045em 0.058em 0 var(--color-brand);
+}
+.hero-letter:nth-child(1) {
+  transform: rotate(-3deg) translateY(0.015em) scale(1.06);
+}
+.hero-letter:nth-child(2) {
+  transform: rotate(4deg) translateY(0.035em);
+}
+.hero-letter:nth-child(3) {
+  transform: rotate(-4deg) translateY(-0.02em);
+}
+.hero-letter:nth-child(4) {
+  transform: rotate(3deg) translateY(0.03em);
+}
+.hero-letter:nth-child(5) {
+  transform: rotate(-2deg) translateY(-0.03em) scale(1.03);
+}
+.hero-letter:hover {
+  transform: translateY(-0.09em) rotate(5deg) scale(1.06) !important;
+  transition-duration: 0.12s;
+}
+
+/* ------------------------------------------------------------- words */
+
+.hero-role {
+  margin-top: 0.22em;
+  font-family: var(--font-display);
+  font-size: 1.85em;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+.hero-summary {
+  margin-top: 0.45em;
+  max-width: 29em;
+  font-size: 1.08em;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+  text-wrap: pretty;
+}
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  margin-top: 0.85em;
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 min(1.5em, 4.6vw);
+  margin-top: 0.5em;
+}
+.hero-links li {
+  display: flex;
+}
+.hero-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 1.85em;
+  font-weight: 600;
+  font-size: 1.05em;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+.hero-links a::after {
+  content: "";
+  position: absolute;
+  inset: auto -0.2em 0.02em -0.1em;
+  height: 0.3em;
+  background: var(--color-select-deep);
+  mask: var(--brush-line) 50% / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.28s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.hero-links a:is(:hover, :focus-visible)::after {
+  clip-path: inset(0);
+}
+.hero-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2em;
+  margin-top: 0.2em;
+  font-size: 1em;
+  line-height: 1.4;
+  color: var(--color-ink-2);
+}
+
+/* ------------------------------------------------------------ arrival */
+
+/*
+  Once per visit (HeroSection adds the class and takes it away). The words are
+  there from the first frame, the name included: its letters hang crooked and
+  drop onto their line. Then the hat is painted on top of them (logo.css), and
+  sits down when the card lands in the band. Everything starts from the resting
+  page, so nothing depends on the class.
+*/
+.hero-arriving .logo-paint {
+  --start: 0.18s;
+}
+/* `rotate`, `translate` and `scale` leave `transform` to the resting lean. */
+.hero-arriving .hero-letter {
+  animation: letter-drops 0.44s calc(var(--n) * 0.024s) both;
+}
+@keyframes letter-drops {
+  0% {
+    translate: 0 -0.2em;
+    rotate: var(--tilt);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  46% {
+    translate: 0 0.045em;
+    rotate: calc(var(--tilt) * -0.25);
+    scale: 1.05 0.9;
+    animation-timing-function: cubic-bezier(0.15, 0.6, 0.4, 1);
+  }
+  74% {
+    translate: 0 -0.035em;
+    rotate: calc(var(--tilt) * 0.1);
+    scale: 0.985 1.03;
+    animation-timing-function: ease-in-out;
+  }
+}
+.hero-arriving .hero-hat-turn {
+  animation: hat-sits 0.34s 1.04s both;
+}
+@keyframes hat-sits {
+  30% {
+    translate: 0 0.03em;
+    rotate: 1deg;
+    scale: 1.04 0.92;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  66% {
+    translate: 0 -0.015em;
+    rotate: -1.5deg;
+    scale: 0.99 1.02;
+    animation-timing-function: ease-in-out;
+  }
+}
+/* The dry end of the brush leads, so the stroke is stretched from its start. */
+.hero-arriving .btn::before {
+  transform-origin: 0 50%;
+  animation: brush-sweep 0.34s 0.2s both;
+}
+.hero-arriving .btn-second::before {
+  animation-delay: 0.34s;
+}
+@keyframes brush-sweep {
+  0% {
+    transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.3, 1);
+  }
+  72% {
+    transform: scaleX(1.035);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------ label of the hat */
+
+.hat-label {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #1a0f12;
+  background: #e8dcbd;
+  border-radius: 2px 9px 3px 7px / 7px 3px 9px 2px;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transform: translate(-50%, 8px) rotate(-5deg) scale(0.85);
+  transition:
+    opacity 0.12s,
+    transform 0.4s cubic-bezier(0.3, 2.1, 0.5, 1);
+  pointer-events: none;
+}
+/* -------------------------------------------------------------- caption */
+
+.hero-caption {
+  position: relative;
+  z-index: 3;
+  padding-top: 13px;
+}
+.hero-hint {
+  display: flex;
+  align-items: center;
+  max-width: 72rem;
+  min-height: 3rem;
+  margin-inline: auto;
+  padding: 0.5rem 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--color-ink-2);
+}
+.for-touch {
+  display: none;
+}
+@media (hover: none) {
+  .for-touch {
+    display: inline;
+  }
+  .for-mouse {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-inner,
+  .hero-hint {
+    padding-inline: 2rem;
+  }
+}
+
+/* Narrow screens: words first, then the room underneath. */
+@media (max-width: 899px) {
+  .hero {
+    --body: 1rem;
+    --column: 33rem;
+    --title: 7.4rem;
+  }
+  .hero-inner {
+    padding-top: 7.3rem;
+    padding-bottom: clamp(23.5rem, 98vw, 40rem);
+  }
+  .hero-text {
+    margin-inline: auto;
+  }
+  .btn {
+    padding-inline: 1.05rem;
+  }
+}
+@media (max-width: 599px) {
+  .hero {
+    --title: min(20vw, 7rem);
+  }
+  .hero-inner {
+    padding-top: calc(5.1rem + 5.7vw);
+  }
+  .hero-text {
+    padding-inline: 0.2rem;
+  }
+  .hero-role {
+    font-size: 1.55em;
+  }
+  .hero-summary {
+    margin-top: 0.35em;
+    padding-right: 0.6rem;
+    line-height: 1.4;
+  }
+  .hero-buttons {
+    margin-top: 0.85em;
+  }
+  .hero-links {
+    margin-top: 0.35em;
+  }
+  .hero-links a {
+    min-height: 2.75rem;
+  }
+  .hero-status {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  /* The words never reach the floor: wainscot and tiles are 259 units of the
+     room, whose scale is worked out the same way in scene/layout.js. */
+  .hero-inner {
+    --unit: clamp(0.72px, min(100vw / 1440, var(--hero-h) / 880), 1.4px);
+    padding-bottom: calc(var(--unit) * 259 + 0.4rem);
+  }
+  .hero .btn {
+    min-height: 2.9em;
+    padding-inline: 1.6em 1.8em;
+    font-size: 1.06em;
+  }
+}
+
+/* Large tablets held upright: words on top, the room under them. */
+@media (min-width: 900px) and (max-aspect-ratio: 1 / 1) {
+  .hero {
+    --body: clamp(1rem, min(1.9vw, calc(var(--hero-h) * 0.0142)), 1.6rem);
+  }
+  .hero-inner {
+    --unit: clamp(0.72px, min(100vw / 1000, var(--hero-h) / 1300), 1.4px);
+    padding-bottom: calc(var(--unit) * 600);
+  }
+  .hero-text {
+    margin-inline: auto;
+  }
+}
+
+/* Short laptop screens: the same drawing, breathing less. */
+@media (min-width: 900px) and (max-height: 800px) {
+  .hero {
+    --hat: 0.86em;
+    --column: calc(var(--body) * 28.6);
+  }
+  .hero-hat {
+    margin-bottom: -0.3em;
+  }
+  .hero-hint {
+    min-height: 2.4rem;
+    padding-block: 0.3rem;
+  }
+  .hero-role {
+    margin-top: 0.06em;
+    font-size: 1.62em;
+  }
+  .hero-summary {
+    margin-top: 0.25em;
+    font-size: 1.05em;
+    line-height: 1.4;
+  }
+  .hero-buttons {
+    margin-top: 0.7em;
+  }
+  .hero .btn {
+    min-height: 2.75rem;
+  }
+  .hero-links {
+    margin-top: 0.4em;
+  }
+  .hero-links a {
+    min-height: 1.75em;
+  }
+  .hero-status {
+    margin-top: 0.1em;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 740px) {
+  .hero {
+    --hero-h: max(100svh, 40rem);
+    --title: calc(var(--hero-h) * 0.136);
+  }
+  .hero-inner {
+    padding-top: calc(4rem + var(--hero-h) * 0.046);
+  }
+  .hero-hint {
+    min-height: 2rem;
+    padding-block: 0.2rem;
+  }
+  .hero-role {
+    margin-top: -0.1em;
+  }
+  .hero-summary {
+    margin-top: 0.15em;
+  }
+  .hero-buttons {
+    margin-top: 0.55em;
+  }
+  .hero .btn {
+    min-height: 2.6rem;
+  }
+  .hero-links {
+    margin-top: 0.25em;
+  }
+  .hero-links a {
+    min-height: 1.6em;
+  }
+}
+
+/* ----------------------------------------------------------- navigation */
+
+.site-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  color: var(--color-ink);
+}
+/* The beam is drawn (drawings.js); the colour behind it is there from the start. */
+.nav-beam {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 64px;
+  background: #1b1316;
+  pointer-events: none;
+}
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 72rem;
+  height: 56px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .nav-row {
+    padding-inline: 2rem;
+  }
+}
+
+/* His name, once the big one is out of sight: it drops in from the ceiling. */
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 9.6rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-ink);
+  visibility: hidden;
+  transform: translateY(-3.6rem) rotate(-7deg);
+  transform-origin: 15% 0;
+  transition:
+    transform 0.28s cubic-bezier(0.5, 0, 0.9, 0.5),
+    visibility 0s 0.28s;
+}
+.nav-brand[data-away] {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.6s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.nav-hat {
+  width: 2.4rem;
+  transform-origin: 3% 78%;
+  transition: transform 0.45s cubic-bezier(0.3, 2, 0.5, 1);
+}
+.nav-brand:hover .nav-hat {
+  transform: rotate(-14deg);
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nav-link {
+  position: relative;
+  display: block;
+  padding: 0.45rem 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-ink-2);
+  transition: color 0.15s;
+}
+.nav-link:is(:hover, [aria-current]) {
+  color: var(--color-ink);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.35rem 0.12rem 0.55rem;
+  height: 0.36rem;
+  background: var(--color-select-deep);
+  mask: var(--brush-line) 50% / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.34s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.nav-link:is(:hover, :focus-visible, [aria-current])::after {
+  clip-path: inset(0);
+}
+/* Dry brush for "you could go here", loaded brush for "you are here". */
+.nav-link:not([aria-current])::after {
+  background: #8d6b7b;
+}
+
+/* The language in use is the card in the hat's band. */
+.nav-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 9.6rem;
+}
+.nav-langs {
+  display: none;
+  align-items: center;
+  gap: 0.15rem;
+}
+.nav-lang {
+  position: relative;
+  min-width: 2.3rem;
+  padding: 0.35rem 0.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink-2);
+  cursor: pointer;
+}
+.nav-lang:not(.nav-langs-long *) span::first-letter {
+  text-transform: uppercase;
+}
+.nav-lang span {
+  position: relative;
+  display: inline-block;
+}
+.nav-lang:hover {
+  color: var(--color-ink);
+}
+.nav-lang::before {
+  content: "";
+  position: absolute;
+  inset: 0 0.1rem;
+  background: var(--color-card);
+  clip-path: polygon(
+    9% 5%,
+    38% 0,
+    92% 6%,
+    100% 11%,
+    93% 96%,
+    57% 93%,
+    4% 100%,
+    0 60%
+  );
+  opacity: 0;
+  transform: translateY(-0.9rem) rotate(24deg);
+  transition:
+    transform 0.16s ease-in,
+    opacity 0.12s 0.04s;
+}
+.nav-lang[aria-pressed="true"] {
+  color: #1a0f12;
+}
+.nav-lang[aria-pressed="true"]::before {
+  opacity: 1;
+  transform: rotate(5deg);
+  transition:
+    transform 0.42s cubic-bezier(0.3, 1.9, 0.5, 1),
+    opacity 0.08s;
+}
+
+/* Menu button: three strokes of the brush, like the hat. */
+.nav-menu {
+  position: relative;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin-right: -0.6rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-menu i {
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  width: 1.7rem;
+  height: 0.34rem;
+  margin-top: -0.17rem;
+  background: var(--color-ink);
+  mask: var(--brush-line) 50% / 100% 100% no-repeat;
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1),
+    opacity 0.1s;
+}
+.nav-menu i:nth-child(1) {
+  transform: translateY(-0.52rem) rotate(-3deg);
+}
+.nav-menu i:nth-child(2) {
+  transform: rotate(1.5deg) scaleX(-0.92);
+}
+.nav-menu i:nth-child(3) {
+  transform: translateY(0.52rem) rotate(-1deg) scaleX(0.84);
+}
+.nav-menu[aria-expanded="true"] i:nth-child(1) {
+  transform: rotate(43deg) scaleX(1.05);
+}
+.nav-menu[aria-expanded="true"] i:nth-child(2) {
+  opacity: 0;
+}
+.nav-menu[aria-expanded="true"] i:nth-child(3) {
+  transform: rotate(-47deg);
+}
+
+/* The curtain behind the beam. */
+.nav-drape-box {
+  position: absolute;
+  z-index: -2;
+  inset: 60px 0 auto;
+  max-height: calc(100svh - 60px);
+  padding: 0 14px 60px;
+  overflow: hidden auto;
+  pointer-events: none;
+}
+.nav-drape {
+  position: relative;
+  z-index: 0;
+  padding: 1.5rem 1.4rem 2rem;
+  transform-origin: 50% 0;
+  pointer-events: auto;
+  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.55));
+}
+.nav-drape-cloth {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.nav-drape-cloth canvas {
+  position: absolute;
+  max-width: none;
+}
+.nav-drape .nav-link {
+  width: max-content;
+  padding: 0.5rem 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  line-height: 1.15;
+  color: var(--color-ink);
+  text-shadow: 0.05em 0.06em 0 #2a0c10;
+}
+.nav-drape .nav-link.nav-link::after {
+  inset: auto -0.1rem 0.1rem 0.3rem;
+  height: 0.42rem;
+  background: var(--color-ink);
+}
+.nav-drape .nav-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
+  margin-top: 0.9rem;
+}
+.nav-drape .nav-lang {
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  color: var(--color-ink);
+}
+.nav-drape .nav-lang[aria-pressed="true"] {
+  color: #1a0f12;
+}
+.nav-drape .nav-lang::before {
+  inset: 0.2rem 0;
+}
+.nav-drape .nav-lang[aria-pressed="true"]::before {
+  transform: rotate(-2deg);
+}
+.nav-drape-out {
+  display: flex;
+  gap: 1.4rem;
+  margin-top: 0.35rem;
+  padding-inline: 0.4rem;
+}
+.nav-drape-out a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+.nav-drape :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+@media (min-width: 640px) {
+  .nav-row .nav-langs {
+    display: flex;
+  }
+  .nav-drape .nav-langs {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+  .nav-menu,
+  .nav-drape-box {
+    display: none;
+  }
+}

@@ -1,14 +1,16 @@
-// Engine families use the editor transform-gizmo colours as a code:
-// X red = Unreal / C++, Y green = Unity / C#, Z blue = tools & web.
-// The colour is always paired with the engine name, never used alone.
+// Engine families keep a colour code: red = Unreal / C++, green = Unity / C#,
+// blue = tools and web. The mark is a stitched scrap of cloth, always next to
+// the name of the engine, never alone.
 export const ENGINE_FAMILIES = {
   unreal: { label: "Unreal Engine", swatch: "bg-axis-x" },
+  sdl: { label: "C++ / SDL2", swatch: "bg-axis-x" },
   unity: { label: "Unity", swatch: "bg-axis-y" },
   tools: { label: "Python / Node.js", swatch: "bg-axis-z" },
 };
 
 export const getEngineFamily = (project) => {
   const tech = project.tech.join(" ");
+  if (/SDL/.test(tech)) return "sdl";
   if (/Unreal|C\+\+/.test(tech)) return "unreal";
   if (/Unity|C#/.test(tech)) return "unity";
   return "tools";
@@ -17,7 +19,7 @@ export const getEngineFamily = (project) => {
 export const EngineSwatch = ({ family, className = "" }) => (
   <span
     aria-hidden="true"
-    className={`inline-block w-2.5 h-2.5 shrink-0 ${ENGINE_FAMILIES[family].swatch} ${className}`}
+    className={`swatch ${ENGINE_FAMILIES[family].swatch} ${className}`}
   />
 );
 

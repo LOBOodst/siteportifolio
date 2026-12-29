@@ -1,0 +1,1297 @@
+/* Under the gallery: the workshop, the study and its games, the cellar,
+   the floors between them, and the cloth tags people collect. */
+
+.ink,
+.ink-room {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+.ink-room {
+  inset: 0 auto auto 0;
+}
+/* A whole room is painted out of sight, then comes up out of the dark. */
+.ink-room,
+.cellar-slot {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+[data-inked] > .ink-room,
+.contact[data-inked] .cellar-slot {
+  opacity: 1;
+}
+
+/* Every flame and glow of the house, and all of them rest out of sight. */
+:root {
+  --burning: running;
+}
+[data-away] {
+  --burning: paused;
+}
+
+/* Until its paper is drawn, dark text stands on a plain colour. */
+:is(.skill-tag .skill-body, .skill-jar .skill-label, .shot, .study-page):not(
+  [data-inked]
+) {
+  background: #d9ccab;
+}
+
+.storey-inner {
+  position: relative;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .storey-inner {
+    padding-inline: 2rem;
+  }
+}
+.storey-intro {
+  margin-top: 1.1rem;
+  max-width: 34rem;
+  font-size: 1.18rem;
+  line-height: 1.55;
+  color: var(--color-ink-2);
+}
+.storey-hint {
+  margin-top: 0.5rem;
+  max-width: 34rem;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+/* ------------------------------------------------------------ workshop */
+
+.workshop {
+  --workshop: narrow;
+  background: #1d151a;
+  padding-block: 0 5.5rem;
+}
+.workshop .storey-inner {
+  padding-top: 10.5rem;
+}
+
+.hanging-row {
+  position: absolute;
+  top: 0;
+  left: 0.6rem;
+  display: flex;
+  width: 37.5rem;
+  transform: scale(0.6);
+  transform-origin: 0 0;
+}
+.hanging-tool {
+  display: block;
+  width: 7.5rem;
+  transform-origin: 60px 0;
+  will-change: transform;
+}
+.hanging-tool canvas {
+  display: block;
+  max-width: none;
+}
+
+.threads {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.thread-shade {
+  stroke: rgb(4 1 3 / 0.5);
+  stroke-width: 4;
+}
+.thread-edge {
+  stroke: #160a0c;
+  stroke-width: 4.6;
+}
+.thread {
+  stroke: #c9382f;
+  stroke-width: 2.8;
+}
+.thread-twist {
+  stroke: #f08b7c;
+  stroke-width: 1.1;
+  stroke-dasharray: 3 5;
+}
+.needle-edge {
+  stroke: #0d0a0c;
+  stroke-width: 6;
+}
+.needle {
+  stroke: #e4e0d2;
+  stroke-width: 3;
+}
+
+.shop {
+  position: relative;
+  display: grid;
+  gap: 3.4rem;
+  margin-top: 2.6rem;
+}
+.area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.1rem;
+  gap: 1.7rem 1.5rem;
+  min-width: 0;
+}
+.area-sign {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0.75rem 2.1rem 0.8rem 1.6rem;
+}
+.area-title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.12;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+.area-tech {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+
+.skills {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+.skill {
+  position: relative;
+  min-width: 0;
+}
+.skill-body {
+  position: relative;
+}
+.skill-label {
+  position: relative;
+}
+.skill-name {
+  position: relative; /* over the paper, also where there is no button */
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.skill-name button {
+  position: relative;
+  text-align: left;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* The whole piece of furniture answers, not only its name. */
+.skill-name button::after {
+  content: "";
+  position: absolute;
+  inset: -0.8rem -3rem -9rem -0.8rem;
+}
+.skill {
+  isolation: isolate;
+}
+@supports selector(:has(a)) {
+  .skill-name button:focus-visible {
+    outline: none;
+  }
+  .skill:has(button:focus-visible) .skill-label {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+}
+.skill-text {
+  position: relative;
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  line-height: 1.42;
+  pointer-events: none;
+}
+.skill-pin {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+.area-sign .skill-pin {
+  right: 14px;
+  bottom: 10px;
+}
+.skill-name button {
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
+}
+.skill[data-lit] .skill-name button,
+.skill:hover .skill-name button {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-thread);
+}
+
+/* The pegboard: a thing on a hook, and the label tied under it. */
+.skills-tag {
+  gap: 1.2rem;
+  padding: 0.6rem 0.2rem;
+}
+.skill-tag {
+  color: #1a0f12;
+}
+.thing {
+  position: absolute;
+  z-index: 1;
+  top: -10px;
+  right: -18px;
+  transform-origin: 62px 8px;
+  scale: 0.62;
+  pointer-events: none;
+}
+.thing canvas,
+.peek canvas {
+  display: block;
+  max-width: none;
+}
+.skill-tag .skill-label {
+  padding: 0.7rem 0.9rem 0.8rem;
+}
+.skill-tag .skill-name {
+  padding-right: 4.6rem;
+  min-height: 2.6em;
+}
+.skill-tag .skill-pin {
+  top: 50%;
+  right: -4px;
+}
+.skill-tag:nth-child(odd) .skill-body {
+  rotate: -0.7deg;
+}
+.skill-tag:nth-child(even) .skill-body {
+  rotate: 0.6deg;
+}
+.ghost-tools {
+  display: none;
+}
+
+/* The chest of drawers. */
+.skills-drawer {
+  gap: 2.5rem;
+  padding: 3rem 0 0.4rem;
+}
+.skill-drawer .skill-body {
+  transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.skill-drawer .skill-label {
+  padding: 0.85rem 4.2rem 0.95rem 1.2rem;
+  color: var(--color-ink);
+}
+.skill-drawer .skill-text {
+  color: #e2d8d0;
+}
+.skill-drawer .skill-pin {
+  top: calc(50% + 0px);
+  right: 34px;
+}
+.peek {
+  position: absolute;
+  z-index: 0;
+  right: 40px;
+  top: -70px;
+  transform-origin: 74px 74px;
+  translate: 0 18px;
+  transition: translate 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+  pointer-events: none;
+}
+.skill-drawer .skill-body {
+  z-index: 1;
+}
+.skill-drawer:is(:hover, [data-lit]) .skill-body {
+  transform: translateY(5px) scale(1.018);
+}
+.skill-drawer:is(:hover, [data-lit]) .peek {
+  translate: 0 2px;
+}
+
+/* Jars on the bench. */
+.skills-jar {
+  gap: 1.6rem;
+}
+.skill-jar .skill-body {
+  padding: 6.4rem 1.3rem 1.2rem;
+}
+.skill-jar .skill-label {
+  padding: 0.7rem 0.95rem 0.8rem;
+  color: #1a0f12;
+}
+.jar-stuff {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  top: 2rem;
+  height: 4.7rem;
+  transform-origin: 50% 100%;
+}
+.skill-jar .skill-pin {
+  top: 8px;
+  left: calc(50% - 4px);
+}
+
+/* Photographs of the games. */
+.shots-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.shots-title {
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: var(--color-ink-2);
+}
+.shots {
+  display: grid;
+  flex: 1;
+  align-content: space-around;
+  gap: 1.15rem;
+}
+.shot {
+  position: relative;
+  transform-origin: 6px 14px;
+}
+.shot:nth-child(3n + 1) {
+  rotate: 1.2deg;
+}
+.shot:nth-child(3n + 2) {
+  rotate: -1.4deg;
+}
+.shot:nth-child(3n) {
+  rotate: 0.6deg;
+}
+.shot-link {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 0.5rem 0.5rem 0.6rem;
+  color: #1a0f12;
+  -webkit-tap-highlight-color: transparent;
+}
+.shot-link img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.shot-title {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.16;
+  overflow-wrap: break-word;
+  text-decoration: underline;
+  text-decoration-color: rgb(156 38 42 / 0.45);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.shot:is(:hover, [data-lit]) .shot-title {
+  text-decoration-color: var(--color-brand);
+}
+
+@media (max-width: 1099px) {
+  .area-sign {
+    z-index: 4;
+  }
+}
+
+/* From here on the notes hang in columns, each one under its own tool. */
+@media (min-width: 640px) {
+  .skills-tag {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: space-evenly;
+    gap: 1.4rem 1.9rem;
+    padding: 0.4rem 1.9rem 0.8rem 0.4rem;
+  }
+  .thing {
+    position: relative;
+    display: block;
+    top: 0;
+    right: auto;
+    left: calc(50% - 62px);
+    width: 124px;
+    scale: none;
+    margin-bottom: -10px;
+  }
+  .skill-tag:nth-child(2) .thing,
+  .skill-tag:nth-child(5) .thing {
+    left: calc(50% - 50px);
+  }
+  .skill-tag:nth-child(3) .thing {
+    left: calc(50% - 72px);
+  }
+  .skill-tag .skill-name {
+    padding-right: 0;
+    min-height: 0;
+  }
+  .skill-tag .skill-text {
+    font-size: 0.98rem;
+    line-height: 1.38;
+  }
+  .skill-tag .skill-pin {
+    top: 16px;
+    right: -19px;
+  }
+  .ghost-tools {
+    display: block;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+  .workshop .storey-inner {
+    padding-top: 13rem;
+  }
+  .hanging-row {
+    transform: scale(0.8);
+    left: 1.2rem;
+  }
+  .area {
+    grid-template-columns: minmax(0, 1fr) 9rem;
+    gap: 1.9rem 3rem;
+  }
+  .skills-drawer {
+    align-content: space-between;
+  }
+}
+
+/* Three jars side by side, with their photograph over them. */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .area-tooling .area-sign {
+    grid-column: 1;
+    align-self: end;
+  }
+  .area-tooling .shots-wrap {
+    grid-area: 1 / 2;
+  }
+  .skills-jar {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+  }
+}
+
+@media (min-width: 1100px) {
+  .workshop {
+    --workshop: wide;
+    padding-bottom: 6.6rem;
+  }
+  .workshop .storey-inner {
+    padding-top: 5rem;
+  }
+  .hanging-row {
+    top: 0;
+    right: 1.5rem;
+    left: auto;
+    width: 33rem;
+    transform: none;
+  }
+  .hanging-tool {
+    width: 6.6rem;
+  }
+  .storey-head {
+    max-width: min(34rem, calc(100% - 35rem));
+    min-height: 15rem;
+  }
+  /* Signs, furniture and photographs line up across the two walls. */
+  .shop {
+    grid-template-columns: minmax(0, 40.4rem) minmax(21.5rem, 1fr);
+    grid-template-rows: auto auto auto auto;
+    gap: 0 5.2rem;
+    margin-top: 1.4rem;
+  }
+  .area:not(.area-tooling) {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.3rem;
+  }
+  .area-sign {
+    align-self: end;
+  }
+  .skills-tag {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .skills-drawer {
+    align-content: stretch;
+    gap: 2.3rem;
+    padding: 2.6rem 0 1rem;
+  }
+  .skill-drawer .skill-body {
+    height: 100%;
+    display: grid;
+    align-content: center;
+  }
+  .shots-wrap {
+    margin-top: 0.9rem;
+  }
+  .shots-title {
+    display: none;
+  }
+  .shots {
+    gap: 1rem;
+    align-items: start;
+    align-content: start;
+  }
+  .area-engine .shots {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .area-gameplay .shots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .shot {
+    transform-origin: 50% -4px;
+  }
+  .shot:nth-child(2n) {
+    top: 10px;
+  }
+  .shot-title {
+    font-size: 0.95rem;
+  }
+  .area-tooling {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0;
+    margin-top: 4.6rem;
+    padding-bottom: 7.4rem;
+  }
+  .area-tooling .shots-wrap {
+    display: none;
+  }
+  .area-tooling .area-sign {
+    align-self: center;
+    margin-top: 2.4rem;
+  }
+  .skills-jar {
+    grid-template-columns: repeat(3, minmax(0, 17.4rem));
+    justify-content: center;
+    align-items: end;
+    gap: 3.4rem;
+  }
+}
+
+/* --------------------------------------------------------------- study */
+
+.study-storey {
+  position: relative;
+  background: #22302c;
+}
+.study {
+  position: relative;
+  overflow: clip;
+  background: #22302c;
+}
+.study-grid {
+  display: grid;
+  gap: 2.6rem;
+  padding-top: 4.4rem;
+}
+.portrait {
+  position: relative;
+  max-width: 17rem;
+  margin: 4.6rem auto 0;
+}
+.picture-image.square {
+  aspect-ratio: 1;
+}
+.study-page {
+  position: relative;
+  padding: 2.1rem 1.5rem 2.6rem 2.1rem;
+  color: #24161a;
+}
+.study-quote {
+  position: relative;
+  max-width: 17em;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6.6vw, 2.45rem);
+  line-height: 1.14;
+  color: #7e1d21;
+  text-wrap: balance;
+}
+.study-text {
+  position: relative;
+  display: grid;
+  gap: 1.05rem;
+  max-width: 37rem;
+  margin-top: 1.3rem;
+  font-size: 1.14rem;
+  line-height: 1.62;
+}
+.study-wall {
+  position: relative;
+  height: 13rem;
+}
+.pinned {
+  position: absolute;
+  transform-origin: 50% 8px;
+}
+.pinned-map {
+  left: 0;
+  top: 0;
+  width: 11.4rem;
+  height: 10.4rem;
+  rotate: -3deg;
+}
+.pinned-bestiary {
+  right: 0.4rem;
+  top: 0.6rem;
+  width: 8.6rem;
+  height: 11.4rem;
+  rotate: 3.5deg;
+}
+.pinned-factions {
+  display: none;
+}
+.study-desk {
+  height: 13.5rem;
+}
+
+@media (min-width: 640px) and (max-width: 999px) {
+  .pinned-map {
+    left: 8%;
+  }
+  .pinned-bestiary {
+    right: 12%;
+  }
+}
+
+@media (min-width: 1000px) {
+  .study-grid {
+    grid-template-columns: 16rem minmax(0, 1fr) 9.5rem;
+    column-gap: 2.8rem;
+    row-gap: 0;
+    padding-top: 5rem;
+  }
+  .study-left {
+    padding-top: 0.4rem;
+  }
+  .portrait {
+    margin: 5.2rem 0 0 1.4rem;
+  }
+  .study-page {
+    align-self: start;
+    margin-top: 0.6rem;
+    padding: 2.9rem 2.6rem 3.2rem 3.3rem;
+  }
+  .study-wall {
+    height: auto;
+  }
+  .pinned-map {
+    left: -0.8rem;
+    top: 0.4rem;
+  }
+  .pinned-bestiary {
+    left: 0.9rem;
+    right: auto;
+    top: 12.6rem;
+  }
+  .study-desk {
+    grid-column: 1 / -1;
+    height: 19rem;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .study-left .storey-title {
+    font-size: 3.7rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .study-grid {
+    grid-template-columns: 19rem minmax(0, 1fr) 9.5rem;
+    column-gap: 4rem;
+  }
+  .pinned-map {
+    left: -1.6rem;
+    width: 15.5rem;
+    height: 13.4rem;
+  }
+  .pinned-bestiary {
+    left: 0.8rem;
+    top: 16.2rem;
+    width: 10.6rem;
+    height: 14rem;
+  }
+}
+
+/* Only where the page has a margin for it. */
+@media (min-width: 1440px) {
+  .pinned-factions {
+    display: block;
+    left: 12rem;
+    top: 15rem;
+    width: 7.2rem;
+    height: 7.8rem;
+    rotate: -5deg;
+  }
+}
+
+/* ---------------------------------------------------- the games that did it */
+
+.formative {
+  position: relative;
+  /* Cut the ink at the edge of the page; "clip" keeps the drawing sticky. */
+  overflow-x: clip;
+  background-color: #22302c;
+  background-image: var(--study-wall, none);
+  background-size: 328px 368px;
+}
+/* The desk stands in front of the top of this wall. */
+.formative::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9rem;
+  background: linear-gradient(rgb(6 3 5 / 0.85), transparent);
+}
+.formative-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.formative-stage canvas {
+  display: block;
+}
+.formative-inner {
+  z-index: 1;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.formative-inner :is(button, .memory-words) {
+  pointer-events: auto;
+}
+.formative-head {
+  padding-top: 5.4rem;
+  min-height: 34svh;
+}
+.formative-words {
+  position: relative;
+  width: fit-content;
+  max-width: 31rem;
+  padding: 0.2rem 0.6rem 0.4rem;
+}
+.formative-title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  line-height: 1.08;
+  color: var(--color-ink);
+  text-shadow:
+    0.03em 0.035em 0 #0b0708,
+    0.05em 0.06em 0 var(--color-brand);
+}
+.formative .storey-hint {
+  position: relative;
+}
+.memory {
+  display: flex;
+  align-items: flex-end;
+  min-height: 96svh;
+  padding-bottom: 12svh;
+}
+.memory:last-child {
+  min-height: 104svh;
+  padding-bottom: 20svh;
+}
+.memory-words {
+  position: relative;
+  max-width: 31rem;
+  padding: 0.4rem 0.6rem 0.6rem;
+}
+.memory-title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, min(11.5vw, 11svh), 4.9rem);
+  line-height: 0.98;
+  color: var(--color-ink);
+}
+.memory-title button {
+  text-align: left;
+  cursor: pointer;
+  text-shadow:
+    0.022em 0.03em 0 #0b0708,
+    0.045em 0.058em 0 var(--color-brand);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1),
+    color 0.4s;
+}
+.memory-title button:hover {
+  transform: rotate(-1.4deg) scale(1.015);
+}
+.memory-text {
+  position: relative;
+  margin-top: 0.9rem;
+  font-size: clamp(1.15rem, min(5vw, 4svh), 1.72rem);
+  line-height: 1.38;
+  color: var(--color-ink);
+  text-wrap: pretty;
+  transition: color 0.4s;
+}
+/* Two games can be on the screen at once: only the one on show is lit. */
+.memory:not([data-active]) :is(.memory-title button, .memory-text) {
+  color: var(--color-ink-3);
+  text-shadow: none;
+}
+@media (min-width: 900px) {
+  .memory {
+    align-items: center;
+    min-height: 88svh;
+    padding-bottom: 0;
+  }
+  .memory:last-child {
+    min-height: 108svh;
+    padding-bottom: 12svh;
+  }
+}
+
+/* --------------------------------------------------- between two floors */
+
+.floor-slab {
+  position: relative;
+  z-index: 2;
+  height: 96px;
+  overflow: hidden;
+  background: #0c0709;
+  box-shadow: 0 14px 22px -6px rgb(0 0 0 / 0.7);
+}
+@media (min-width: 900px) {
+  .floor-slab {
+    height: 116px;
+  }
+}
+
+/* ------------------------------------------------------------- the cellar */
+
+.contact {
+  position: relative;
+  overflow: clip;
+  background: #171013;
+}
+.contact-inner {
+  padding-top: 4rem;
+}
+.contact-words {
+  position: relative;
+  z-index: 1;
+}
+.contact-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 11vw, 3.4rem);
+  line-height: 1;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+.contact-sub {
+  margin-top: 1.2rem;
+  max-width: 30rem;
+  font-size: 1.18rem;
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+.contact-mail {
+  margin-top: 1.9rem;
+}
+.contact-mail .btn {
+  min-height: 4.4rem;
+  padding: 0.9rem 3.1rem 1rem 1.5rem;
+  font-size: clamp(1.2rem, 5.6vw, 1.7rem);
+  overflow-wrap: anywhere;
+}
+.contact-others {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 0.1rem clamp(0.7rem, 5vw, 1.9rem);
+  margin-top: 1.3rem;
+}
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--color-ink-2);
+  transition: color 0.15s;
+}
+.contact-link svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+.contact-link:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-thread);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+/* The answer takes the place of the label without moving its neighbours. */
+.contact-label {
+  display: grid;
+  text-align: left;
+}
+.contact-label > * {
+  grid-area: 1 / 1;
+}
+.contact-label[data-said] > :first-child {
+  visibility: hidden;
+}
+.contact-tick {
+  color: #8fc27f;
+}
+
+.cellar-slot {
+  position: relative;
+  height: 20rem;
+  margin-top: 1.5rem;
+}
+.cellar-live {
+  position: absolute;
+  max-width: none;
+  /* Up and down still scrolls the page; sideways throws letters. */
+  touch-action: pan-y;
+}
+.candle {
+  position: absolute;
+  left: 42px;
+  bottom: 81px;
+  width: 0;
+  height: 0;
+}
+.candle canvas {
+  position: absolute;
+  max-width: none;
+  left: -15px;
+  bottom: -3px;
+  transform-origin: 50% 88%;
+  transform: scale(0.74);
+  animation: flame 2.9s ease-in-out infinite var(--burning);
+}
+.candle::before {
+  content: "";
+  position: absolute;
+  left: -210px;
+  top: -230px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 184 92 / 0.3),
+    rgb(226 138 58 / 0.12) 42%,
+    transparent
+  );
+  animation: glow 4.3s ease-in-out infinite var(--burning);
+}
+@keyframes flame {
+  0%,
+  100% {
+    scale: 1 1;
+    rotate: 0deg;
+  }
+  18% {
+    scale: 0.94 1.08;
+    rotate: -2deg;
+  }
+  37% {
+    scale: 1.05 0.95;
+    rotate: 1.5deg;
+  }
+  55% {
+    scale: 0.96 1.11;
+    rotate: 2.4deg;
+  }
+  78% {
+    scale: 1.04 0.96;
+    rotate: -1.6deg;
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  22% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.82;
+  }
+  63% {
+    opacity: 0.97;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .candle canvas,
+  .candle::before {
+    animation: none;
+  }
+}
+
+@media (min-width: 1000px) {
+  .contact-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32rem;
+    column-gap: 3rem;
+    padding-top: 0;
+  }
+  .contact-words {
+    align-self: start;
+    padding: 6rem 0 7.5rem;
+  }
+  .contact-title {
+    font-size: clamp(3.2rem, 4.9vw, 3.9rem);
+  }
+  .contact-mail {
+    margin-top: 2.3rem;
+  }
+  .contact-mail .btn {
+    min-height: 5.4rem;
+    padding: 1.1rem 4.4rem 1.25rem 2.1rem;
+    font-size: min(2.05rem, 2.8vw); /* one line, also in the narrowest column */
+  }
+  .cellar-slot {
+    height: auto;
+    min-height: 41rem;
+    margin: 0;
+  }
+  .candle {
+    left: 52px;
+    bottom: 121px;
+  }
+  .candle canvas {
+    left: -20px;
+    bottom: -4px;
+    transform: none;
+  }
+  .candle::before {
+    left: -300px;
+    top: -320px;
+    width: 600px;
+    height: 600px;
+  }
+}
+
+/* ------------------------------------------------- scraps of cloth, and him */
+
+.patches {
+  position: relative;
+  padding-top: 4.6rem;
+}
+.patches-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+.patches-intro {
+  margin-top: 0.5rem;
+  max-width: 38rem;
+  color: var(--color-stage-muted);
+}
+.patches-count {
+  white-space: nowrap;
+  color: var(--color-ink-2);
+}
+.patches-list {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.6rem;
+}
+/* Before the patches in depth, so it never crosses out what is on them. */
+.patches-thread {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 0;
+  pointer-events: none;
+}
+.patch {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+.patch-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.patch-item .patch {
+  rotate: -2deg;
+  transform-origin: 50% 0;
+}
+.patch-item:nth-child(even) .patch {
+  rotate: 3deg;
+}
+.patch-name {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-stage-muted);
+}
+.patch-item[data-sewn] .patch-name {
+  color: var(--color-ink);
+}
+.patch-text {
+  margin-top: 0.2rem;
+  max-width: 24rem;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--color-stage-muted);
+}
+@media (min-width: 760px) {
+  .patches-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.6rem;
+    margin-top: 3.4rem;
+  }
+  .patches-thread {
+    height: 1px;
+  }
+  .patch-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+  .patch {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+.contact-foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  margin-top: 3.4rem;
+  padding-bottom: 3.6rem;
+  font-size: 0.98rem;
+  color: var(--color-stage-muted);
+}
+.contact-mark {
+  width: 2.6rem;
+}
+.contact-foot button {
+  min-height: 2.75rem;
+  text-align: left;
+}
+.contact-foot button:hover {
+  color: var(--color-ink);
+}
+@media (min-width: 760px) {
+  .contact-foot button {
+    margin-left: auto;
+  }
+}
+
+/* The tag that says a new patch is on. It never takes a press from anybody. */
+.sewn-lane {
+  position: fixed;
+  z-index: 70;
+  inset: 0 0 auto;
+  height: 0;
+  overflow-x: clip;
+  pointer-events: none;
+}
+/* On a project page it slides under the bar. */
+.project-page .sewn-lane {
+  z-index: 5;
+}
+.sewn-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: max-content;
+  max-width: min(21.5rem, calc(100vw - 38px));
+  min-height: 4.4rem;
+  padding: 0.75rem 1.4rem 0.8rem 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: #241519;
+  visibility: hidden;
+}
+.sewn-tag[data-on] {
+  visibility: visible;
+  rotate: -1.6deg;
+  animation: tag-on 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.sewn-tag[data-leaving] {
+  animation: tag-off 0.36s cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+.sewn-words {
+  position: relative;
+}
+.sewn-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.sewn-patch {
+  width: 58px;
+  height: 58px;
+}
+.sewn-seam {
+  position: absolute;
+  max-width: none;
+}
+@keyframes tag-on {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) rotate(5deg) scale(1.06);
+  }
+}
+/* It comes loose in place: it must not sweep over anything on its way out. */
+@keyframes tag-off {
+  35% {
+    opacity: 1;
+    transform: rotate(2.4deg) scale(1.02);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(-5deg) scale(0.86);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sewn-tag[data-on] {
+    animation: tag-fade 0.2s both;
+  }
+  .sewn-tag[data-leaving] {
+    animation: tag-fade 0.2s reverse both;
+  }
+}
+@keyframes tag-fade {
+  from {
+    opacity: 0;
+  }
+}
