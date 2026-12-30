@@ -77,6 +77,7 @@ export const engineeringDomains = [
       "fps-lan",
       "gravebloom",
       "tactical-rpg",
+      "pop-some-eyes",
       "space-shooter-pro",
       "unreal-playground",
     ],

@@ -652,7 +652,7 @@
 /* Wide: the open box stands on the upper plank, the row below shows it all. */
 @media (min-width: 1024px) {
   .shelf {
-    --k: 0.88;
+    --k: 0.84;
     --lid: 23rem;
     --rest: 8.6rem;
     --shot-h: 23.5rem;
@@ -685,8 +685,17 @@
   .shelf-gap {
     --reach: 18px;
     flex: 1;
+    min-width: 0;
+    container-type: inline-size;
     justify-content: center;
     padding-bottom: 3.6rem;
+  }
+  /* With the whole row on the shelf there is no free place to mark */
+  @container (max-width: 7.5rem) {
+    .shelf-chalk,
+    .shelf-tag {
+      visibility: hidden;
+    }
   }
   .cobweb {
     right: 2.5rem;
@@ -767,9 +776,6 @@
   }
   .shelf-open {
     margin-inline: 3rem;
-  }
-  .shelf-row > ul {
-    gap: 0.75rem;
   }
   .shelf-candle {
     position: absolute;

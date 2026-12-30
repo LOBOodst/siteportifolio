@@ -148,8 +148,9 @@ export const ContactSection = ({ debugDraw, onToggleDebugDraw }) => {
         <Patches />
         <div className="contact-foot">
           <Logo className="contact-mark" />
-          <p>
-            © {new Date().getFullYear()} Hosch Alef. {t.footerRights}
+          <p lang="en">
+            © {Math.max(2027, new Date().getFullYear())} Hosch Alef. All rights
+            reserved.
           </p>
           <button
             type="button"

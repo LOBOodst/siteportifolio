@@ -279,6 +279,117 @@ const garage = (pen) => {
     );
 };
 
+/** Pop Some Eyes: a watchful bunch of eyes, and one that was just hit. */
+const popeyes = (pen) => {
+  const stalk = (pts) => {
+    pen.line(pts, { w: 7, taper: 0 });
+    pen.line(pts, { w: 3.6, color: "#a4545a", taper: 0 });
+  };
+  const eye = (x, y, r, look) => {
+    pen.shape(ellipse(x, y, r, r * 0.94, 9), {
+      fill: "#eadfc4",
+      w: 2.2,
+      again: 0,
+      edge: 0.2,
+      blotch: 0.05,
+    });
+    const ix = x + look[0] * r;
+    const iy = y + look[1] * r;
+    pen.dot(ix, iy, r * 0.58);
+    pen.dot(ix, iy, r * 0.44, C.mustard);
+    pen.dot(ix, iy, r * 0.24);
+  };
+  stalk([
+    [-12, 14],
+    [-28, 4],
+    [-35, -14],
+  ]);
+  stalk([
+    [-6, 4],
+    [-15, -14],
+    [-12, -34],
+  ]);
+  stalk([
+    [14, 14],
+    [30, 14],
+    [38, 0],
+  ]);
+  stalk([
+    [6, 4],
+    [18, -8],
+    [19, -21],
+  ]);
+  eye(-37, -18, 10, [0.3, 0.22]);
+  eye(-11, -38, 9, [0.42, 0.1]);
+  eye(40, -5, 9.5, [-0.34, -0.26]);
+  // The one that was hit: a burst, and what was in it
+  const burst = [];
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * TAU + 0.2;
+    const r = i % 2 ? 6 : 13 + (i % 3) * 2;
+    burst.push([21 + Math.cos(a) * r, -31 + Math.sin(a) * r, 1]);
+  }
+  pen.shape(burst, { fill: "#d8463c", w: 2, again: 0, blotch: 0.05 });
+  pen.dot(21, -31, 3.4, C.bone);
+  for (const [x, y, r] of [
+    [39, -40, 2.4],
+    [31, -49, 1.8],
+    [7, -47, 1.9],
+    [42, -27, 1.6],
+  ])
+    pen.dot(x, y, r, "#d8463c");
+  // The big one has seen it
+  const big = pen.shape(ellipse(0, 21, 28, 26, 14), {
+    fill: "#eadfc4",
+    w: 3,
+    edge: 0.24,
+    blotch: 0.06,
+  });
+  pen.inside(big, () => {
+    for (const pts of [
+      [
+        [-29, 24],
+        [-20, 26],
+        [-15, 22],
+      ],
+      [
+        [-22, 40],
+        [-15, 34],
+        [-13, 36],
+      ],
+      [
+        [29, 30],
+        [21, 29],
+        [17, 33],
+      ],
+      [
+        [14, 46],
+        [11, 39],
+        [5, 38],
+      ],
+    ])
+      pen.line(pts, { w: 1.6, color: "#b8393a", taper: 0.5 });
+  });
+  pen.dot(4, 17, 13.6);
+  pen.dot(4, 17, 11.8, C.mustard);
+  pen.dot(4.6, 16, 6.4);
+  pen.dot(0.6, 12, 2.4, C.bone);
+  // A tired lid
+  pen.shape(
+    [
+      [-29, 20, 1],
+      [-26, 4],
+      [-12, -7],
+      [6, -8],
+      [22, 1],
+      [29, 16, 1],
+      [14, 7],
+      [-6, 6],
+    ],
+    { fill: "#7c3d52", w: 2.8 },
+  );
+};
+
 /** Space shooter: one ship below, a wall of them above, bullets between. */
 const shooter = (pen) => {
   for (const [x, y] of [
@@ -612,6 +723,7 @@ export const EMBLEMS = {
   gravebloom,
   "tactical-rpg": tactical,
   "garage-war": garage,
+  "pop-some-eyes": popeyes,
   "space-shooter-pro": shooter,
   "unreal-playground": playground,
   "elevator-talks": elevator,
