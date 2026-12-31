@@ -29,7 +29,7 @@ export const BOXES = {
     at: "bottom",
     title: 40,
     emblem: 1.12,
-    shot: [1600, 900],
+    shot: [410, 401],
   },
   "tactical-rpg": {
     w: 158,

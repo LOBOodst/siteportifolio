@@ -148,6 +148,7 @@ export const ContactSection = ({ debugDraw, onToggleDebugDraw }) => {
         <Patches />
         <div className="contact-foot">
           <Logo className="contact-mark" />
+          <p className="contact-made">{t.madeWith}</p>
           <p lang="en">
             © {Math.max(2027, new Date().getFullYear())} Hosch Alef. All rights
             reserved.

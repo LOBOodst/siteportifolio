@@ -1197,6 +1197,9 @@
   font-size: 0.98rem;
   color: var(--color-stage-muted);
 }
+.contact-made {
+  flex-basis: 100%;
+}
 .contact-mark {
   width: 2.6rem;
 }

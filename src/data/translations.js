@@ -34,7 +34,8 @@ const base = {
     cheatHint: "Dica: ↑ ↑ ↓ ↓ ← → ← → B A",
     debugOn: "Debug draw ativado. Repita o código para desligar.",
     debugOff: "Debug draw desativado.",
-    aboutQuote: "Quero fazer jogos que deixem marca em quem joga.",
+    aboutQuote:
+      "O que mais me empolga é criar universos onde cada detalhe tem uma história por trás.",
     navProjects: "Projetos",
     navStack: "Stack",
     navAbout: "Sobre",
@@ -60,7 +61,7 @@ const base = {
     nextProject: "Próximo projeto",
     allProjects: "Todos os projetos",
     contactBtn: "Contato",
-    contactHero: "Seu jogo precisa de alguém no gameplay?",
+    contactHero: "Me escreva. A carta cai aqui no porão.",
     contactSub:
       "Estou em estágio na Myth Jeux até janeiro de 2027. E-mail é o jeito mais rápido de falar comigo.",
     backBtn: "Voltar",
@@ -72,7 +73,7 @@ const base = {
     heroSummary:
       "Programo gameplay em C++ na Unreal e em C# na Unity. Meu trabalho é pegar uma ideia de design e deixá-la boa de jogar.",
     aboutText:
-      "Gosto de pegar uma ideia de game design e transformá-la em código que funciona bem e é bom de jogar, seja em C++ na Unreal Engine 5 ou em C# na Unity. Em vários projetos fui o único programador do time, então já mexi em IA, física, rede, saves e interface.\n\nFora do código, crio universos com lore densa: histórias de fundo, facções e bestiários com criaturas e tipos próprios. Sou fascinado por literatura fantástica. Quero fazer jogos que deixem marca em quem joga.",
+      "Gosto de pegar uma ideia de game design e transformá-la em código que funciona bem e é bom de jogar, seja em C++ na Unreal Engine 5 ou em C# na Unity. Em vários projetos fui o único programador do time, então já mexi em IA, física, rede, saves e interface.\n\nFora do código, crio universos com lore densa: histórias de fundo, facções e bestiários com criaturas e tipos próprios. Sou fascinado por literatura fantástica. O que mais me empolga é criar universos onde cada detalhe tem uma história por trás.",
     copySuccess: "Copiado.",
     howTitle: "Como funciona",
     strengthsTitle: "O que deu certo",
@@ -108,7 +109,8 @@ const base = {
     cheatHint: "Tip: ↑ ↑ ↓ ↓ ← → ← → B A",
     debugOn: "Debug draw on. Enter the code again to turn it off.",
     debugOff: "Debug draw off.",
-    aboutQuote: "I want to make games that stay with the people who play them.",
+    aboutQuote:
+      "What excites me most is building universes where every detail has a story behind it.",
     navProjects: "Projects",
     navStack: "Stack",
     navAbout: "About",
@@ -134,7 +136,7 @@ const base = {
     nextProject: "Next project",
     allProjects: "All projects",
     contactBtn: "Contact",
-    contactHero: "Does your game need a gameplay programmer?",
+    contactHero: "Write to me. The letter lands down here.",
     contactSub:
       "I'm interning at Myth Jeux until January 2027. Email is the fastest way to reach me.",
     backBtn: "Back",
@@ -146,7 +148,7 @@ const base = {
     heroSummary:
       "I program gameplay in C++ with Unreal and C# with Unity. My job is to take a design idea and make it feel good to play.",
     aboutText:
-      "I like taking a game design idea and turning it into code that works well and feels good to play, whether that's C++ in Unreal Engine 5 or C# in Unity. On several projects I was the only programmer on the team, so I've worked on AI, physics, networking, saves and UI.\n\nAway from the code, I build universes with dense lore: backstories, factions and bestiaries full of creatures with their own types. I'm fascinated by fantasy literature. I want to make games that stay with the people who play them.",
+      "I like taking a game design idea and turning it into code that works well and feels good to play, whether that's C++ in Unreal Engine 5 or C# in Unity. On several projects I was the only programmer on the team, so I've worked on AI, physics, networking, saves and UI.\n\nAway from the code, I build universes with dense lore: backstories, factions and bestiaries full of creatures with their own types. I'm fascinated by fantasy literature. What excites me most is building universes where every detail has a story behind it.",
     copySuccess: "Copied.",
     howTitle: "How it works",
     strengthsTitle: "What worked",
@@ -182,7 +184,8 @@ const base = {
     cheatHint: "Astuce\u00a0: ↑ ↑ ↓ ↓ ← → ← → B A",
     debugOn: "Debug draw activé. Refaites le code pour le désactiver.",
     debugOff: "Debug draw désactivé.",
-    aboutQuote: "Je veux faire des jeux qui marquent ceux qui y jouent.",
+    aboutQuote:
+      "Ce qui me motive le plus, c'est de créer des univers où chaque détail a une histoire.",
     navProjects: "Projets",
     navStack: "Stack",
     navAbout: "À propos",
@@ -208,7 +211,7 @@ const base = {
     nextProject: "Projet suivant",
     allProjects: "Tous les projets",
     contactBtn: "Contact",
-    contactHero: "Votre jeu a besoin d'un programmeur gameplay\u00a0?",
+    contactHero: "Écrivez-moi. La lettre tombe ici, à la cave.",
     contactSub:
       "Je suis en stage chez Myth Jeux jusqu'en janvier 2027. L'e-mail est le moyen le plus rapide de me joindre.",
     backBtn: "Retour",
@@ -218,7 +221,7 @@ const base = {
     location: "Belgique / Télétravail",
     downloadCV: "CV (PDF)",
     aboutText:
-      "J'aime prendre une idée de game design et la transformer en code qui fonctionne bien et qui est agréable à jouer, en C++ sous Unreal Engine 5 ou en C# sous Unity. Sur plusieurs projets, j'étais le seul programmeur de l'équipe\u00a0: j'ai donc touché à l'IA, à la physique, au réseau, aux sauvegardes et à l'interface.\n\nEn dehors du code, je crée des univers au lore dense\u00a0: histoires de fond, factions et bestiaires remplis de créatures avec leurs propres types. Je suis fasciné par la littérature fantastique. Je veux faire des jeux qui marquent ceux qui y jouent.",
+      "J'aime prendre une idée de game design et la transformer en code qui fonctionne bien et qui est agréable à jouer, en C++ sous Unreal Engine 5 ou en C# sous Unity. Sur plusieurs projets, j'étais le seul programmeur de l'équipe\u00a0: j'ai donc touché à l'IA, à la physique, au réseau, aux sauvegardes et à l'interface.\n\nEn dehors du code, je crée des univers au lore dense\u00a0: histoires de fond, factions et bestiaires remplis de créatures avec leurs propres types. Je suis fasciné par la littérature fantastique. Ce qui me motive le plus, c'est de créer des univers où chaque détail a une histoire.",
     copySuccess: "Copié.",
     howTitle: "Comment ça marche",
     strengthsTitle: "Ce qui a marché",

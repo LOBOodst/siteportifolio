@@ -198,7 +198,7 @@ export const projects = [
     },
     // Official logo and key art from the itch.io page.
     // TODO: add gameplay screenshots, and put the best one first (it becomes the cover).
-    images: ["images/gravebloom_01.webp"],
+    images: ["images/gravebloom_zombie.png", "images/gravebloom_logo.png"],
     videos: [],
     concept: {
       en: "A take on Plants vs. Zombies played on a circular grid. You plant around the Last Tree and hold off waves of zombies coming from every side.",
@@ -454,11 +454,11 @@ export const projects = [
     },
     // Screenshots from the game's Steam page
     images: [
-      "images/pop_some_eyes_01.webp",
-      "images/pop_some_eyes_02.webp",
-      "images/pop_some_eyes_03.webp",
-      "images/pop_some_eyes_04.webp",
-      "images/pop_some_eyes_05.webp",
+      "images/pop_some_eyes_01.jpg",
+      "images/pop_some_eyes_02.jpg",
+      "images/pop_some_eyes_03.jpg",
+      "images/pop_some_eyes_04.jpg",
+      "images/pop_some_eyes_05.jpg",
     ],
     videos: [],
     concept: {
