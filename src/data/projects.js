@@ -452,13 +452,16 @@ export const projects = [
       pt: "Programador de gameplay (estágio)",
       fr: "Programmeur gameplay (stage)",
     },
-    // Screenshots from the game's Steam page
+    // Screenshots and key art from the game's Steam page
     images: [
-      "images/pop_some_eyes_01.jpg",
-      "images/pop_some_eyes_02.jpg",
-      "images/pop_some_eyes_03.jpg",
-      "images/pop_some_eyes_04.jpg",
-      "images/pop_some_eyes_05.jpg",
+      "images/pop_some_eyes_01.png",
+      "images/pop_some_eyes_02.png",
+      "images/pop_some_eyes_03.png",
+      "images/pop_some_eyes_04.png",
+      "images/pop_some_eyes_05.png",
+      "images/pop_some_eyes_06.png",
+      "images/pop_some_eyes_07.png",
+      "images/pop_some_eyes_art.png",
     ],
     videos: [],
     concept: {

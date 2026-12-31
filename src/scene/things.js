@@ -637,7 +637,13 @@ const averageOf = (img) => {
   c.height = 4;
   const ctx = c.getContext("2d", { willReadFrequently: true });
   ctx.drawImage(img, 0, 0, 4, 4);
-  const d = ctx.getImageData(0, 0, 4, 4).data;
+  let d;
+  try {
+    d = ctx.getImageData(0, 0, 4, 4).data;
+  } catch {
+    // Pictures from another site can be shown but not read: keep the last light.
+    return null;
+  }
   const sum = [0, 0, 0];
   for (let i = 0; i < d.length; i += 4)
     for (let j = 0; j < 3; j++) sum[j] += d[i + j] / 16;
